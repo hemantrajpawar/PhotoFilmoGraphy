@@ -4,6 +4,4 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   plugins: [react()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  server: { port: 5173, proxy: { '/api': 'http://localhost:5000' } },
-  preview: { proxy: { '/api': 'http://localhost:5000' } },
 });

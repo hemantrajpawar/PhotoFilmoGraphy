@@ -112,10 +112,10 @@ function WeddingBanner() {
           AUTOPLAY BACKGROUND VIDEO
       ===================================== */}
 
-      {!failed && (
+      {import.meta.env.VITE_WEDDING_VIDEO && !failed && (
         <video
           ref={video}
-          src="/videos/wedding.mp4"
+          src={import.meta.env.VITE_WEDDING_VIDEO}
           poster={wedding.image}
           muted
           loop
@@ -156,7 +156,7 @@ function WeddingBanner() {
           VIDEO PLAY AND PAUSE BUTTON
       ===================================== */}
 
-      {!failed && (
+      {import.meta.env.VITE_WEDDING_VIDEO && !failed && (
         <button
           type="button"
           aria-label={

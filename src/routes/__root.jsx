@@ -1,8 +1,7 @@
-import { HeadContent, Outlet, createRootRoute, useRouterState } from "@tanstack/react-router";
+import { HeadContent, Outlet, createRootRoute } from "@tanstack/react-router";
 import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
-import { AuthProvider } from "@/lib/AuthContext";
 import { FilmTransitionProvider } from "@/components/site/FilmTransition";
 import { OverlayProvider } from "@/components/site/OverlayContext";
 import SiteLayout from "@/components/site/SiteLayout";
@@ -26,18 +25,16 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const standalone = ["/login", "/register", "/forgot-password", "/reset-password", "/mfa", "/auth/mfa", "/oauth/consent"].includes(pathname);
   return (
-    <AuthProvider>
+    <>
       <FilmTransitionProvider>
         <OverlayProvider>
           <HeadContent />
-          {standalone ? <Outlet /> : <SiteLayout><Outlet /></SiteLayout>}
+          <SiteLayout><Outlet /></SiteLayout>
         </OverlayProvider>
       </FilmTransitionProvider>
       <Toaster />
-    </AuthProvider>
+    </>
   );
 }
 

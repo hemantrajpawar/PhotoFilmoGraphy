@@ -31,12 +31,12 @@ export const siteConfig = {
   // Leave blank until the real channels exist. Values are used as given:
   // whatsapp is digits only (country code first), the rest are full URLs.
   contact: {
-    whatsapp: "1234567890",
-    phone: "1234567890",
+    whatsapp: "",
+    phone: "",
     email: "studio@feelora.com",
-    instagram: "insta",
-    facebook: "facebook",
-    youtube: "YT",
+    instagram: "",
+    facebook: "",
+    youtube: "",
   },
 };
 
