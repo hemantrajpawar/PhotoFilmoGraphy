@@ -1,122 +1,201 @@
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import FilmLink from "@/components/site/FilmLink";
-import { outsourceService, studioServices } from "@/lib/servicesData";
 
-function MenuLink({ to, hash, label, note, onNavigate }) {
-  return (
-    <li>
-      <FilmLink
-        to={to}
-        hash={hash}
-        data-menu-item
-        onClick={onNavigate}
-        className="group flex items-baseline justify-between gap-4 py-2"
-      >
-        <span className="font-heading text-[19px] leading-none text-foreground transition-colors group-hover:text-primary">
-          {label}
-        </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-          {note}
-        </span>
-      </FilmLink>
-    </li>
-  );
-}
+import {
+  outsourceService,
+  studioServices,
+} from "@/lib/servicesData";
 
 export default function ServicesMenu({ pathname }) {
   const [open, setOpen] = useState(false);
-  const wrapRef = useRef(null);
-  const buttonRef = useRef(null);
-  const active = pathname === "/services";
 
+  const root = useRef(null);
+  const button = useRef(null);
+  const hover = useRef(false);
+
+  const panel = useId();
+
+  // Close dropdown when clicking outside or pressing Escape
   useEffect(() => {
     if (!open) return;
-    const onKeyDown = (event) => {
-      if (event.key === "Escape") {
+
+    function outside(e) {
+      if (!root.current?.contains(e.target)) {
         setOpen(false);
-        buttonRef.current?.focus();
       }
-    };
-    const onPointerDown = (event) => {
-      if (wrapRef.current && !wrapRef.current.contains(event.target)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("mousedown", onPointerDown);
+    }
+
+    function escape(e) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    }
+
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
     };
   }, [open]);
 
-  const focusFirstItem = () => {
-    requestAnimationFrame(() => {
-      wrapRef.current?.querySelector("[data-menu-item]")?.focus();
-    });
-  };
-
   return (
     <div
-      ref={wrapRef}
+      ref={root}
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse" && !open) {
+          hover.current = true;
+          setOpen(true);
+        }
+      }}
+      onPointerLeave={(e) => {
+        if (
+          e.pointerType === "mouse" &&
+          !root.current.contains(document.activeElement)
+        ) {
+          setOpen(false);
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setOpen(false);
+        }
       }}
     >
+      {/* Navigation button */}
       <button
-        ref={buttonRef}
+        ref={button}
         type="button"
-        aria-haspopup="true"
         aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowDown") {
-            event.preventDefault();
-            setOpen(true);
-            focusFirstItem();
-          }
+        aria-controls={panel}
+        onClick={(e) => {
+          setOpen(
+            Boolean(e.detail && hover.current) || !open
+          );
+
+          hover.current = false;
         }}
-        className={`flex items-center gap-1.5 py-2 text-[10px] uppercase tracking-[0.2em] transition-colors ${
-          active ? "text-primary" : "text-foreground/70 hover:text-foreground"
-        }`}
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowDown") return;
+
+          e.preventDefault();
+
+          setOpen(true);
+
+          requestAnimationFrame(() => {
+            root.current?.querySelector("a")?.focus();
+          });
+        }}
+        className="
+          flex
+          items-center
+          gap-1.5
+          whitespace-nowrap
+          py-2
+          text-[10px]
+          uppercase
+          tracking-[0.2em]
+          text-white
+        "
       >
-        Our Services
+        <span
+          className={
+            pathname === "/services"
+              ? "underline underline-offset-8"
+              : ""
+          }
+        >
+          Our Services
+        </span>
+
         <ChevronDown
-          className={`h-3 w-3 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          size={14}
           aria-hidden="true"
+          className={open ? "rotate-180" : ""}
         />
       </button>
 
-      {open && (
-        <div className="absolute left-1/2 top-full z-50 w-[440px] -translate-x-1/2 border border-border bg-background p-6 shadow-[0_24px_70px_-45px_rgba(16,16,16,0.6)]">
-          <p className="eyebrow">Studio</p>
-          <ul className="mt-3">
-            {studioServices.map((service) => (
-              <MenuLink
-                key={service.id}
-                to="/services"
-                hash={service.id}
-                label={service.label}
-                note={service.menuNote}
-                onNavigate={() => setOpen(false)}
-              />
-            ))}
-          </ul>
-          <div className="my-4 h-px w-full bg-border" />
-          <p className="eyebrow">Outsource</p>
-          <ul className="mt-3">
-            <MenuLink
+      {/* Services dropdown */}
+      <div
+        id={panel}
+        hidden={!open}
+        className="
+          absolute
+          left-1/2
+          top-full
+          z-50
+          max-h-[75dvh]
+          w-[360px]
+          -translate-x-1/2
+          overflow-auto
+          border
+          border-white/15
+          bg-[#131112]
+          px-5
+          py-2
+          text-white
+          shadow-xl
+        "
+      >
+        {[...studioServices, outsourceService].map(
+          (service) => (
+            <FilmLink
+              key={service.id}
               to="/services"
-              hash={outsourceService.id}
-              label={outsourceService.label}
-              note={outsourceService.menuNote}
-              onNavigate={() => setOpen(false)}
-            />
-          </ul>
-        </div>
-      )}
+              hash={service.id}
+              onClick={() => setOpen(false)}
+              className="
+                flex
+                items-center
+                justify-between
+                gap-3
+                border-b
+                border-white/15
+                px-2
+                py-4
+                last:border-0
+                hover:bg-white/10
+                focus-visible:bg-white/10
+              "
+            >
+              <span>
+                {/* Service name */}
+                <span
+                  className="
+                    block
+                    font-heading
+                    text-xl
+                  "
+                >
+                  {service.label}
+                </span>
+
+                {/* Service subtitle */}
+                <span
+                  className="
+                    mt-1
+                    block
+                    text-xs
+                    text-white/75
+                  "
+                >
+                  {service.menuNote}
+                </span>
+              </span>
+
+              {/* Navigation arrow */}
+              <ArrowUpRight
+                size={16}
+                aria-hidden="true"
+              />
+            </FilmLink>
+          )
+        )}
+      </div>
     </div>
   );
 }

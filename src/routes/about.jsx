@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
 import FilmLink from "@/components/site/FilmLink";
-import Reveal from "@/components/site/Reveal";
 import ParallaxImage from "@/components/site/ParallaxImage";
 import TiltFrame from "@/components/site/TiltFrame";
 import { siteConfig } from "@/lib/siteConfig";
 
+// Editing desk photograph
 const STUDIO_IMAGE =
   "/images/847a5dfd48d3afdc50e8a229852981d5_generated_image.png";
 
+// Studio approach
 const APPROACH = [
   {
     title: "We photograph people, not poses.",
@@ -24,10 +25,13 @@ const APPROACH = [
   },
 ];
 
+// Route configuration
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Feelora Films and Photography" },
+      {
+        title: "About Us — Feelora Films and Photography",
+      },
       {
         name: "description",
         content:
@@ -35,116 +39,356 @@ export const Route = createFileRoute("/about")({
       },
     ],
   }),
+
   component: AboutPage,
 });
+
+// Shared page styling
+const wrap =
+  "mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16";
+
+const copy =
+  "text-base leading-7 text-foreground/75";
 
 function AboutPage() {
   const { founder } = siteConfig;
 
   return (
     <>
-      <section className="mx-auto max-w-[1600px] px-5 pb-14 pt-14 md:px-8 md:pb-16 md:pt-20 lg:px-12">
-        <p className="eyebrow">About Us</p>
-        <h1 className="mt-5 max-w-4xl font-heading text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.98] tracking-[-0.02em]">
-          A studio built around the <span className="italic">second look.</span>
-        </h1>
-        <div className="mt-10 grid gap-8 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-5">
-            <p className="text-base leading-relaxed text-foreground/80">
-              Feelora is an independent photography and film studio for weddings, pre-wedding
-              portraits and family celebrations. A small crew per event — one on stills, one on
-              film, and a second pair of hands when the room is full.
+      <div className={wrap}>
+
+        {/* =========================================
+            01 — ABOUT US INTRODUCTION
+        ========================================= */}
+
+        <section
+          className="
+            grid
+            items-center
+            gap-6
+            py-12
+            md:py-16
+            lg:grid-cols-2
+            lg:gap-16
+          "
+        >
+          {/* Left side — Heading */}
+          <div>
+            <p className="eyebrow">
+              About Us
             </p>
+
+            <h1
+              className="
+                mt-4
+                max-w-xl
+                font-heading
+                text-[clamp(2.6rem,5vw,4.8rem)]
+                leading-[1.04]
+                tracking-tight
+              "
+            >
+              A studio built around the{" "}
+              <em>second look.</em>
+            </h1>
           </div>
-          <div className="space-y-5 text-sm leading-relaxed text-foreground/70 md:col-span-6 md:col-start-7">
+
+          {/* Right side — Studio description */}
+          <div
+            className={`
+              ${copy}
+              max-w-2xl
+              space-y-4
+            `}
+          >
             <p>
-              Most of our work happens away from the studio: a family home, a borrowed hall, a
-              hillside at six in the evening. We turn up early, learn the room, and photograph the
-              day as it actually runs — including the parts nobody planned.
+              Feelora is an independent photography and film
+              studio for weddings, pre-wedding portraits and
+              family celebrations. Our small crew pairs a
+              photographer with a filmmaker, with extra hands
+              for larger gatherings.
             </p>
+
             <p>
-              The crew travels wherever the work is. Tell us the date and the place, and we will
-              tell you honestly whether we are the right studio for it.
+              We arrive early to see how the light falls in
+              a family home, a borrowed hall or on a hillside.
+              Then we follow the day, including the parts
+              nobody planned.
+            </p>
+
+            <p>
+              We travel. Tell us the date and place, and
+              we’ll let you know if we’re a good fit.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-[1600px] px-5 md:px-8 lg:px-12">
-        <Reveal>
-          <ParallaxImage
-            src={STUDIO_IMAGE}
-            alt="Sample photograph: strips of 35mm film, a contact sheet and a film camera on an editing table"
-            className="aspect-[16/10] w-full md:aspect-[16/7]"
-          />
-        </Reveal>
-        <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-          Sample image — the editing table, where every shoot ends up
-        </p>
-      </section>
+        {/* =========================================
+            02 — CINEMATIC PARALLAX DESK IMAGE
+        ========================================= */}
 
-      <section className="mx-auto max-w-[1600px] px-5 py-16 md:px-8 md:py-20 lg:px-12">
-        <div className="grid gap-10 border-t border-border pt-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <p className="eyebrow">How we approach a shoot</p>
-          </div>
-          <div className="md:col-span-8">
-            <div className="space-y-8">
-              {APPROACH.map((item, index) => (
-                <div key={item.title} className="grid gap-3 md:grid-cols-12">
-                  <p className="font-mono text-[10px] tracking-[0.18em] text-primary md:col-span-2">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <div className="md:col-span-10">
-                    <h2 className="font-heading text-xl leading-tight md:text-2xl">{item.title}</h2>
-                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground/70">
-                      {item.body}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+        {/* =========================================
+    FULL-WIDTH CINEMATIC PARALLAX
+========================================= */}
 
-      <section className="border-t border-border bg-secondary/50">
-        <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-16 md:grid-cols-12 md:px-8 md:py-20 lg:px-12">
-          <div className="md:col-span-5">
-            <TiltFrame className="w-full" intensity={6}>
-              <Image
-                src={founder.portrait}
-                alt={founder.portraitAlt}
-                className="aspect-[4/5] w-full"
-                focalPointX={0.5}
-                focalPointY={0.35}
-              />
-            </TiltFrame>
-            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Placeholder portrait — not the founder
+<figure
+  className="
+    relative
+    w-full
+    overflow-hidden
+  "
+>
+  <ParallaxImage
+    src={STUDIO_IMAGE}
+    alt="Film camera and photography equipment on an editing desk"
+    strength={1}
+    className="
+      h-[70svh]
+      w-full
+      md:h-[80svh]
+      lg:h-[90svh]
+    "
+  />
+
+  {/* Content over the photograph */}
+  <figcaption
+    className="
+      pointer-events-none
+      absolute
+      inset-0
+      z-10
+      flex
+      items-end
+    "
+  >
+    <div
+      className="
+        mx-auto
+        w-full
+        max-w-[1440px]
+        px-5
+        pb-14
+        md:px-10
+        md:pb-20
+        lg:px-16
+        lg:pb-28
+      "
+    >
+      {/* Small heading */}
+      <div className="mb-6 flex items-center gap-4">
+        <span
+          className="
+            h-px
+            w-14
+            bg-white/70
+          "
+        />
+
+        <span
+          className="
+            font-mono
+            text-[11px]
+            uppercase
+            tracking-[0.3em]
+            text-white
+          "
+        >
+          Behind the scenes
+        </span>
+      </div>
+
+      {/* Main heading */}
+      <h2
+        className="
+          max-w-4xl
+          font-heading
+          text-[clamp(2.8rem,6vw,6rem)]
+          leading-[1.02]
+          tracking-[-0.025em]
+          text-white
+        "
+      >
+        Where every story
+        <br />
+        <span className="italic">
+          comes together.
+        </span>
+      </h2>
+    </div>
+  </figcaption>
+</figure>
+
+        {/* =========================================
+            03 — OUR APPROACH
+        ========================================= */}
+
+        <section className="py-14 md:py-20">
+
+          {/* Section heading */}
+          <h2
+            className="
+              font-heading
+              text-4xl
+              md:text-5xl
+            "
+          >
+            How we approach a shoot
+          </h2>
+
+          {/* Three-column layout */}
+          <ol
+            className="
+              mt-8
+              grid
+              gap-8
+              lg:grid-cols-3
+            "
+          >
+            {APPROACH.map(({ title, body }, i) => (
+              <li
+                key={title}
+                className="
+                  border-t
+                  border-border
+                  pt-5
+                "
+              >
+                {/* Step number */}
+                <span className="eyebrow">
+                  0{i + 1}
+                </span>
+
+                {/* Step heading */}
+                <h3
+                  className="
+                    mb-3
+                    mt-3
+                    font-heading
+                    text-2xl
+                  "
+                >
+                  {title}
+                </h3>
+
+                {/* Step description */}
+                <p className={copy}>
+                  {body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      {/* =========================================
+          04 — FOUNDER SECTION
+      ========================================= */}
+
+      <section
+        className="
+          border-t
+          border-border
+          bg-secondary/50
+        "
+      >
+        <div
+          className={`
+            ${wrap}
+            grid
+            items-center
+            gap-8
+            py-14
+            md:grid-cols-[2fr_3fr]
+            md:gap-16
+            md:py-20
+          `}
+        >
+          {/* Left side — Founder photograph */}
+          <TiltFrame
+            className="mx-auto w-full max-w-md"
+            intensity={4}
+          >
+            <Image
+              src={founder.portrait}
+              alt={founder.portraitAlt}
+              className="
+                block
+                aspect-[4/5]
+                w-full
+              "
+              focalPointX={0.5}
+              focalPointY={0.35}
+            />
+          </TiltFrame>
+
+          {/* Right side — Founder information */}
+          <div className="max-w-xl">
+
+            <p className="eyebrow">
+              The founder
             </p>
-          </div>
-          <div className="md:col-span-6 md:col-start-7 md:self-center">
-            <p className="eyebrow">The founder</p>
-            <h2 className="mt-4 font-heading text-[clamp(2rem,4vw,3rem)] leading-none">
+
+            {/* Founder name */}
+            <h2
+              className="
+                mt-4
+                font-heading
+                text-4xl
+                md:text-5xl
+              "
+            >
               {founder.name}
             </h2>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+
+            {/* Founder designation */}
+            <p
+              className="
+                mt-2
+                text-sm
+                text-primary
+              "
+            >
               {founder.role}
             </p>
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-foreground/75">
+
+            {/* Founder biography */}
+            <p className={`mt-5 ${copy}`}>
               {founder.biography}
             </p>
+
+            {/* Draft information */}
             {founder.isDraft && (
-              <p className="mt-6 border-l-2 border-primary pl-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-primary">
-                Draft profile. The name, role, note and portrait here are placeholders — replace
-                them with the founder's own words before publishing.
+              <p
+                className="
+                  mt-5
+                  border-l-2
+                  border-primary
+                  pl-4
+                  text-sm
+                  text-primary
+                "
+              >
+                Draft profile. The name, role, biography
+                and portrait are placeholders.
               </p>
             )}
+
+            {/* Contact button */}
             <FilmLink
               to="/contact"
               search={{ intent: "quote" }}
-              className="link-underline mt-8 inline-block font-mono text-[10px] uppercase tracking-[0.22em] text-foreground"
+              className="
+                mt-7
+                inline-block
+                border
+                border-primary
+                px-5
+                py-3
+                text-sm
+                text-primary
+                hover:bg-primary
+                hover:text-primary-foreground
+              "
             >
               Talk to the studio
             </FilmLink>

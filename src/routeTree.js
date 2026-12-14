@@ -13,6 +13,9 @@ import { ResetPasswordPage as auth3 } from "./components/auth/ResetPasswordPage"
 import { MfaPage as auth4 } from "./components/auth/MfaPage";
 import { MfaPage as auth5 } from "./components/auth/MfaPage";
 import { ConsentPage as auth6 } from "./components/auth/ConsentPage";
+import {
+  Route as weddingRoute,
+} from "./routes/wedding-events";
 
 export const routeTree = rootRoute.addChildren([
   route0.update({ id: "/", path: "/", getParentRoute: () => rootRoute }),
@@ -21,6 +24,11 @@ export const routeTree = rootRoute.addChildren([
   route3.update({ id: "/gallery", path: "/gallery", getParentRoute: () => rootRoute }),
   route4.update({ id: "/services", path: "/services", getParentRoute: () => rootRoute }),
   route5.update({ id: "/testimonials", path: "/testimonials", getParentRoute: () => rootRoute }),
+  weddingRoute.update({
+  id: "/wedding-events",
+  path: "/wedding-events",
+  getParentRoute: () => rootRoute,
+}),
   createRoute({ getParentRoute: () => rootRoute, path: "/login", component: auth0, validateSearch: (search) => search }),
   createRoute({ getParentRoute: () => rootRoute, path: "/register", component: auth1, validateSearch: (search) => search }),
   createRoute({ getParentRoute: () => rootRoute, path: "/forgot-password", component: auth2, validateSearch: (search) => search }),

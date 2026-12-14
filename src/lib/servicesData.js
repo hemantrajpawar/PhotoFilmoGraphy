@@ -1,5 +1,4 @@
-export const studioServices = [
-  {
+const events = [  {
     id: "wedding-events",
     label: "Wedding Events",
     menuNote: "Ceremony and reception",
@@ -80,7 +79,21 @@ export const outsourceService = {
   enquiry: "Send the brief, dates and deliverables. We reply with availability and a crew plan.",
 };
 
-export const allServices = [...studioServices, outsourceService];
+// Dedicated wedding service
+export const wedding = events.find(
+  (service) => service.id === "wedding-events"
+);
+
+// Remaining studio services
+export const studioServices = events.filter(
+  (service) => service.id !== "wedding-events"
+);
+
+// All services available for enquiries and booking
+export const allServices = [
+  ...events,
+  outsourceService,
+];
 
 export const serviceOptions = allServices.map((service) => ({
   id: service.id,

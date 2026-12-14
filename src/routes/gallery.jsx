@@ -1,163 +1,460 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Image } from "@/components/ui/image";
-import FilmLink from "@/components/site/FilmLink";
-import Reveal from "@/components/site/Reveal";
-import TiltFrame from "@/components/site/TiltFrame";
-import Lightbox from "@/components/gallery/Lightbox";
-import { useOverlay } from "@/components/site/OverlayContext";
-import { galleryCategories, galleryImages } from "@/lib/galleryData";
+import { useEffect, useRef, useState } from "react";
 
-const SHAPE = {
-  landscape: "aspect-[4/3]",
-  portrait: "aspect-[3/4]",
-  wide: "aspect-[16/9]",
-};
+import { createFileRoute } from "@tanstack/react-router";
+
+import useEmblaCarousel from "embla-carousel-react";
+import FilmStrip from "@/components/gallery/FilmStrip";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+} from "lucide-react";
+
+import Lightbox from "@/components/gallery/Lightbox";
+import FilmLink from "@/components/site/FilmLink";
+
+import { useOverlay } from "@/components/site/OverlayContext";
+
+import useReducedMotion from "@/lib/useReducedMotion";
+
+import {
+  galleryImages as photos,
+} from "@/lib/galleryData";
+
+// ============================================
+// ROUTE CONFIGURATION
+// ============================================
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Our Gallery — Feelora Films and Photography" },
       {
-        name: "description",
-        content:
-          "Wedding, pre-wedding and baby shower photographs from the Feelora studio. Filter by occasion and open any frame full screen.",
+        title:
+          "Our Gallery — Feelora Films and Photography",
       },
     ],
   }),
+
   component: GalleryPage,
 });
 
+// ============================================
+// FRAME NUMBER FORMAT
+// ============================================
+
+const pad = (n) => String(n).padStart(2, "0");
+
+// ============================================
+// CAROUSEL ARROW STYLING
+// ============================================
+
+const arrow = `
+  absolute
+  top-1/2
+  -translate-y-1/2
+  grid
+  size-11
+  place-items-center
+  rounded-full
+  bg-black/25
+  hover:bg-black/60
+`;
+
+// ============================================
+// MAIN GALLERY PAGE
+// ============================================
+
 function GalleryPage() {
-  const [category, setCategory] = useState("all");
-  const [openIndex, setOpenIndex] = useState(null);
-  const triggers = useRef({});
-  const lastTrigger = useRef(null);
+  const reduced = useReducedMotion();
+
+  // Carousel configuration
+  const [viewport, api] = useEmblaCarousel({
+    loop: true,
+    duration: reduced ? 0 : 30,
+  });
+
+  const [index, setIndex] = useState(0);
+
+  const [open, setOpen] = useState(false);
+
+  const expand = useRef(null);
+
   const { setLightboxOpen } = useOverlay();
 
-  const items = useMemo(
-    () =>
-      category === "all" ? galleryImages : galleryImages.filter((image) => image.category === category),
-    [category],
-  );
+  const photo = photos[index];
+
+  // ==========================================
+  // SYNCHRONIZE PHOTO AND CAPTION
+  // ==========================================
 
   useEffect(() => {
-    setLightboxOpen(openIndex !== null);
-  }, [openIndex, setLightboxOpen]);
+    if (!api) return;
 
-  useEffect(() => () => setLightboxOpen(false), [setLightboxOpen]);
+    const sync = () => {
+      setIndex(api.selectedScrollSnap());
+    };
 
-  const openAt = (index) => {
-    lastTrigger.current = triggers.current[items[index].id] ?? null;
-    setOpenIndex(index);
-  };
+    sync();
 
-  const close = () => {
-    setOpenIndex(null);
-    requestAnimationFrame(() => lastTrigger.current?.focus());
-  };
+    api.on("select", sync);
 
-  const go = (step) =>
-    setOpenIndex((current) =>
-      current === null ? null : (current + step + items.length) % items.length,
+    return () => {
+      api.off("select", sync);
+    };
+  }, [api]);
+
+  // ==========================================
+  // FULLSCREEN VIEWER STATE
+  // ==========================================
+
+  useEffect(() => {
+    setLightboxOpen(open);
+
+    return () => {
+      setLightboxOpen(false);
+    };
+  }, [open, setLightboxOpen]);
+
+  // ==========================================
+  // PREVIOUS AND NEXT SLIDE
+  // ==========================================
+
+  function move(step) {
+    api?.scrollTo(
+      (index + step + photos.length) % photos.length,
+      open || reduced
     );
+  }
 
-  const changeCategory = (next) => {
-    setOpenIndex(null);
-    setCategory(next);
-  };
+  // ==========================================
+  // CLOSE FULLSCREEN VIEWER
+  // ==========================================
+
+  function close() {
+    setOpen(false);
+
+    requestAnimationFrame(() => {
+      expand.current?.focus({
+        preventScroll: true,
+      });
+    });
+  }
+
+  // ==========================================
+  // EMPTY GALLERY
+  // ==========================================
+
+  if (!photo) {
+    return (
+      <h1 className="p-10 font-heading text-4xl">
+        Gallery coming soon
+      </h1>
+    );
+  }
 
   return (
     <>
-      <section className="mx-auto max-w-[1600px] px-5 pb-8 pt-14 md:px-8 md:pt-20 lg:px-12">
-        <p className="eyebrow">Our Gallery</p>
-        <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
-          <h1 className="max-w-2xl font-heading text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.98] tracking-[-0.02em]">
-            Frames from real days, <span className="italic">uncropped.</span>
-          </h1>
-          <FilmLink
-            to="/contact"
-            search={{ intent: "booking" }}
-            className="link-underline font-mono text-[10px] uppercase tracking-[0.22em] text-primary"
+      {/* =====================================
+          MAIN CINEMATIC CAROUSEL
+      ===================================== */}
+
+      <div
+  className="
+    relative
+    mx-auto
+    mt-4
+    mb-6
+    w-[96%]
+    max-w-[1800px]
+    overflow-hidden
+    rounded-[24px]
+    bg-[#c9c7c4]
+  "
+>
+  {/* Carousel */}
+  <section
+    aria-label="Our gallery"
+    aria-roledescription="carousel"
+    className="
+      relative
+      z-10
+      w-full
+      overflow-hidden
+      rounded-[24px]
+      bg-[#131112]
+      text-white
+    "
+    onKeyDown={(e) => {
+      if (e.key === "ArrowLeft") move(-1);
+      if (e.key === "ArrowRight") move(1);
+    }}
+  >
+        {/* ===================================
+            CAROUSEL PHOTOGRAPHS
+        =================================== */}
+
+        <div
+          ref={viewport}
+          className="overflow-hidden"
+        >
+          <div
+            className="
+              flex
+              h-[clamp(460px,72svh,700px)]
+              touch-pan-y
+              md:h-[clamp(440px,47vw,820px)]
+            "
           >
-            Book a date
-          </FilmLink>
-        </div>
-        <p className="mt-6 max-w-xl text-sm leading-relaxed text-foreground/70">
-          Sample work shown while the studio's own archive is being catalogued — every frame here
-          is a placeholder for a photograph from your day.
-        </p>
-
-        <div role="group" aria-label="Filter gallery by occasion" className="mt-8 flex flex-wrap gap-2">
-          {galleryCategories.map((option) => {
-            const active = category === option.id;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                onClick={() => changeCategory(option.id)}
-                aria-pressed={active}
-                className={`border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
-                  active
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border text-foreground/70 hover:border-foreground hover:text-foreground"
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1600px] px-5 pb-16 md:px-8 md:pb-20 lg:px-12">
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-          {items.map((item, index) => (
-            <div key={item.id} className="mb-4 break-inside-avoid">
-              <button
-                type="button"
-                ref={(element) => {
-                  if (element) triggers.current[item.id] = element;
+            {photos.map((item, i) => (
+              <img
+                key={item.id}
+                src={item.src}
+                alt={item.alt}
+                draggable={false}
+                aria-hidden={i !== index}
+                loading={i < 2 ? "eager" : "lazy"}
+                className="
+                  h-full
+                  min-w-0
+                  flex-[0_0_100%]
+                  object-cover
+                "
+                style={{
+                  objectPosition: `${
+                    (item.focalPointX ?? 0.5) * 100
+                  }% ${
+                    (item.focalPointY ?? 0.5) * 100
+                  }%`,
                 }}
-                onClick={() => openAt(index)}
-                aria-label={`Open image: ${item.caption}`}
-                className="group block w-full text-left"
-              >
-                <TiltFrame className="w-full">
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    focalPointX={item.focalPointX}
-                    focalPointY={item.focalPointY}
-                    className={`w-full ${SHAPE[item.shape] ?? SHAPE.landscape}`}
-                  />
-                </TiltFrame>
-                <span className="mt-2 flex items-baseline justify-between gap-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.18em] text-muted-foreground">
-                  <span>{item.caption}</span>
-                  <span className="shrink-0 text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                    View
-                  </span>
-                </span>
-              </button>
-            </div>
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* ===================================
+            CINEMATIC DARK GRADIENT
+        =================================== */}
+
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            bg-gradient-to-t
+            from-black/90
+            via-black/15
+            to-transparent
+            md:bg-gradient-to-l
+            md:from-black/85
+            md:via-black/10
+          "
+        />
+
+        {/* ===================================
+            RIGHT SIDE DYNAMIC TEXT
+        =================================== */}
+
+        <div
+          aria-live="polite"
+          aria-atomic="true"
+          className="
+            pointer-events-none
+            absolute
+            bottom-16
+            right-6
+            w-[85%]
+            text-right
+            md:bottom-auto
+            md:right-[7%]
+            md:top-1/2
+            md:w-[34%]
+            md:-translate-y-1/2
+          "
+        >
+          <div
+            key={photo.id}
+            className="
+              drop-shadow-lg
+              motion-safe:animate-in
+              motion-safe:fade-in
+              motion-safe:duration-500
+            "
+          >
+            {/* Category and frame number */}
+            <p
+              className="
+                font-mono
+                text-[11px]
+                uppercase
+                tracking-[0.16em]
+              "
+            >
+              {photo.category.replaceAll("-", " ")}
+              {" · "}
+              {pad(index + 1)} / {pad(photos.length)}
+            </p>
+
+            {/* Main photograph caption */}
+            <h1
+              className="
+                mt-3
+                text-balance
+                font-heading
+                text-[clamp(2rem,3.8vw,4.6rem)]
+                leading-[1.06]
+              "
+            >
+              {photo.caption}
+            </h1>
+          </div>
+        </div>
+
+        {/* ===================================
+            FULLSCREEN BUTTON
+        =================================== */}
+
+        <button
+          ref={expand}
+          aria-label="Open full photograph"
+          onClick={() => setOpen(true)}
+          className="
+            absolute
+            right-4
+            top-4
+            rounded-full
+            bg-black/40
+            p-3
+            hover:bg-black/70
+          "
+        >
+          <Maximize2 size={20} />
+        </button>
+
+        {/* ===================================
+            PREVIOUS PHOTOGRAPH
+        =================================== */}
+
+        <button
+          aria-label="Previous photograph"
+          onClick={() => move(-1)}
+          className={arrow + " left-2 md:left-4"}
+        >
+          <ChevronLeft size={32} />
+        </button>
+
+        {/* ===================================
+            NEXT PHOTOGRAPH
+        =================================== */}
+
+        <button
+          aria-label="Next photograph"
+          onClick={() => move(1)}
+          className={arrow + " right-2 md:right-4"}
+        >
+          <ChevronRight size={32} />
+        </button>
+
+        {/* ===================================
+            BOTTOM CAROUSEL INDICATORS
+        =================================== */}
+
+        <div
+          className="
+            absolute
+            bottom-3
+            right-1/2
+            flex
+            translate-x-1/2
+            rounded-full
+            bg-black/35
+            px-1
+            md:bottom-6
+            md:right-[7%]
+            md:translate-x-0
+          "
+        >
+          {photos.map((item, i) => (
+            <button
+              key={item.id}
+              aria-label={`Show photograph ${i + 1}`}
+              aria-pressed={index === i}
+              onClick={() => api?.scrollTo(i)}
+              className="
+                grid
+                h-10
+                min-w-6
+                place-items-center
+              "
+            >
+              <span
+                className={`
+                  h-2
+                  rounded-full
+                  motion-safe:transition-all
+                  ${
+                   index === i
+  ? "w-9 bg-black"
+  : "w-2 bg-white/70"
+                  }
+                `}
+              />
+            </button>
           ))}
         </div>
-
-        <Reveal className="mt-12 border-t border-border pt-6">
-          <p className="max-w-2xl text-sm leading-relaxed text-foreground/60">
-            The full archive — including films — is shared during an enquiry, once we know which
-            kind of day you are planning.
-          </p>
-        </Reveal>
       </section>
 
-      {openIndex !== null && (
+
+      {/* =====================================
+          FILM STRIP
+      ===================================== */}
+
+      <FilmStrip />
+
+      </div>
+
+
+      {/* =====================================
+          GALLERY FOOTER
+      ===================================== */}
+
+      <div
+        className="
+          mx-auto
+          mb-8
+          flex
+          w-[96%]
+          max-w-[1800px]
+          flex-wrap
+          justify-between
+          gap-3
+          text-sm
+        "
+      >
+        <p>
+          Sample photographs. Ask us about the full
+          archive and films.
+        </p>
+
+        <FilmLink
+          to="/contact"
+          search={{ intent: "booking" }}
+          className="link-underline text-primary"
+        >
+          Book a date ↗
+        </FilmLink>
+      </div>
+
+      {/* =====================================
+          FULLSCREEN LIGHTBOX
+      ===================================== */}
+
+      {open && (
         <Lightbox
-          items={items}
-          index={openIndex}
+          items={photos}
+          index={index}
           onClose={close}
-          onPrev={() => go(-1)}
-          onNext={() => go(1)}
+          onPrev={() => move(-1)}
+          onNext={() => move(1)}
         />
       )}
     </>

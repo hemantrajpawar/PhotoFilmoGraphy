@@ -1,78 +1,437 @@
-import { Image } from "@/components/ui/image";
-import FilmLink from "@/components/site/FilmLink";
-import Reveal from "@/components/site/Reveal";
-import TiltFrame from "@/components/site/TiltFrame";
-import { studioServices } from "@/lib/servicesData";
+import { useRef, useState } from "react";
 
-function ServiceStory({ service, eyebrow, imageBox, textBox, portrait }) {
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Pause,
+  Play,
+} from "lucide-react";
+
+import { Image } from "@/components/ui/image";
+
+import MusicPlayer from "@/components/home/MusicPlayer";
+
+import FilmLink from "@/components/site/FilmLink";
+
+import useReducedMotion from "@/lib/useReducedMotion";
+
+import { siteConfig } from "@/lib/siteConfig";
+
+import {
+  studioServices,
+  outsourceService,
+  wedding,
+} from "@/lib/servicesData";
+
+// ============================================
+// CINEMATIC WEDDING VIDEO BANNER
+// ============================================
+
+function WeddingBanner() {
+  const video = useRef(null);
+
+  const reduced = useReducedMotion();
+
+  const [playing, setPlaying] = useState(false);
+
+  const [failed, setFailed] = useState(false);
+
+  // Studio contact information
+  const { phone, email } = siteConfig.contact;
+
+  const address = siteConfig.studio.address;
+
+  // Wedding enquiry
+  const enquiry = {
+    service: wedding.id,
+    intent: "quote",
+  };
+
+  // Contact overlay information
+  const contacts = [
+    [
+      "Phone",
+      phone,
+      phone && "tel:" + phone.replace(/[^+0-9]/g, ""),
+      "Request a call",
+    ],
+    [
+      "The Studio",
+      address,
+      null,
+      "Ask for directions",
+    ],
+    [
+      "Email",
+      email,
+      email && "mailto:" + email,
+      "Send an enquiry",
+    ],
+  ];
+
   return (
-    <div className="grid items-center gap-6 md:grid-cols-12 md:gap-8">
-      <Reveal className={imageBox}>
-        <TiltFrame className="w-full" intensity={6}>
-          <Image
-            src={service.image}
-            alt={service.imageAlt}
-            className={portrait ? "aspect-[3/4] w-full" : "aspect-[16/10] w-full"}
-          />
-        </TiltFrame>
-      </Reveal>
-      <div className={textBox}>
-        <p className="eyebrow">{eyebrow}</p>
-        <h3 className="mt-3 font-heading text-[clamp(1.8rem,3.2vw,2.7rem)] leading-none tracking-[-0.01em]">
-          {service.label}
-        </h3>
-        <p className="mt-3 max-w-sm text-sm leading-relaxed text-foreground/70">{service.short}</p>
-        <FilmLink
-          to="/services"
-          hash={service.id}
-          className="link-underline mt-5 inline-block font-mono text-[10px] uppercase tracking-[0.22em] text-primary"
+    <section
+      aria-label="Wedding Events"
+      className="
+        relative
+        isolate
+        mx-auto
+        flex
+        min-h-[560px]
+        w-[98%]
+        max-w-[1920px]
+        flex-col
+        overflow-hidden
+        rounded-[20px]
+        bg-black
+        p-3
+        text-white
+        md:aspect-video
+        md:min-h-[480px]
+        md:p-5
+      "
+    >
+      {/* =====================================
+          FALLBACK WEDDING PHOTOGRAPH
+      ===================================== */}
+
+      <img
+        src={wedding.image}
+        alt=""
+        className="
+          absolute
+          inset-0
+          -z-20
+          h-full
+          w-full
+          object-cover
+        "
+      />
+
+      {/* =====================================
+          AUTOPLAY BACKGROUND VIDEO
+      ===================================== */}
+
+      {!failed && (
+        <video
+          ref={video}
+          src="/videos/wedding.mp4"
+          poster={wedding.image}
+          muted
+          loop
+          playsInline
+          autoPlay={!reduced}
+          aria-hidden="true"
+          onPlaying={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onError={() => setFailed(true)}
+          className="
+            absolute
+            inset-0
+            -z-10
+            h-full
+            w-full
+            object-cover
+          "
+        />
+      )}
+
+      {/* =====================================
+          CINEMATIC DARK OVERLAY
+      ===================================== */}
+
+      <div
+        className="
+          absolute
+          inset-0
+          -z-[1]
+          bg-gradient-to-t
+          from-black/80
+          via-black/10
+          to-black/30
+        "
+      />
+
+      {/* =====================================
+          VIDEO PLAY AND PAUSE BUTTON
+      ===================================== */}
+
+      {!failed && (
+        <button
+          type="button"
+          aria-label={
+            playing ? "Pause film" : "Play film"
+          }
+          onClick={() =>
+            playing
+              ? video.current.pause()
+              : video.current
+                  .play()
+                  .catch(() => setPlaying(false))
+          }
+          className="
+            absolute
+            right-4
+            top-4
+            rounded-full
+            bg-black/50
+            p-3
+            hover:bg-black/70
+          "
         >
-          {service.label}
-        </FilmLink>
-      </div>
-    </div>
+          {playing ? (
+            <Pause size={18} />
+          ) : (
+            <Play size={18} />
+          )}
+        </button>
+      )}
+
+      {/* =====================================
+          CENTER FEELORA BRANDING
+      ===================================== */}
+
+      <FilmLink
+        to="/wedding-events"
+        className="
+          mx-auto
+          mt-16
+          text-center
+          drop-shadow-lg
+          md:mt-[8%]
+        "
+      >
+        {/* Company name */}
+        <span
+          className="
+            block
+            font-heading
+            text-6xl
+            italic
+            md:text-8xl
+          "
+        >
+          {siteConfig.wordmark}
+        </span>
+
+        {/* Wedding events link */}
+        <span
+          className="
+            mt-2
+            block
+            font-mono
+            text-xs
+            uppercase
+            tracking-[0.25em]
+          "
+        >
+          Wedding Events ↗
+        </span>
+      </FilmLink>
+
+      {/* =====================================
+          CENTERED ENQUIRE NOW BUTTON
+      ===================================== */}
+
+      <FilmLink
+        to="/contact"
+        search={enquiry}
+        className="
+          mx-auto
+          mb-6
+          mt-auto
+          inline-flex
+          items-center
+          gap-2
+          rounded-full
+          bg-white
+          px-6
+          py-3
+          text-sm
+          text-black
+          hover:bg-stone-200
+          md:mb-10
+        "
+      >
+        Enquire Now
+
+        <ArrowRight size={16} />
+      </FilmLink>
+
+      {/* =====================================
+          GLASS CONTACT INFORMATION BAR
+      ===================================== */}
+
+      <dl
+        className="
+          grid
+          gap-4
+          rounded-2xl
+          border
+          border-white/10
+          bg-black/55
+          px-5
+          py-5
+          text-center
+          text-sm
+          backdrop-blur-md
+          md:grid-cols-[1fr_1.5fr_1fr]
+          md:items-center
+        "
+      >
+        {contacts.map(
+          ([label, value, href, fallback]) => (
+            <div
+              key={label}
+              className="min-w-0"
+            >
+              {/* Contact heading */}
+              <dt
+                className="
+                  mb-1
+                  text-xs
+                  text-white/70
+                "
+              >
+                {label}
+              </dt>
+
+              {/* Contact value */}
+              <dd
+                className="
+                  font-medium
+                  [overflow-wrap:anywhere]
+                "
+              >
+                {href ? (
+                  <a href={href}>
+                    {value}
+                  </a>
+                ) : (
+                  value || (
+                    <FilmLink
+                      to="/contact"
+                      search={enquiry}
+                    >
+                      {fallback}
+                    </FilmLink>
+                  )
+                )}
+              </dd>
+            </div>
+          )
+        )}
+      </dl>
+    </section>
   );
 }
 
+// ============================================
+// MAIN SERVICES PREVIEW
+// ============================================
+
 export default function ServicesPreview() {
   return (
-    <section className="mx-auto max-w-[1600px] px-5 py-20 md:px-8 md:py-24 lg:px-12">
-      <div className="flex flex-wrap items-end justify-between gap-6 border-b border-border pb-6">
-        <div>
-          <p className="eyebrow">01 — Our Services</p>
-          <h2 className="mt-4 max-w-xl font-heading text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.02] tracking-[-0.02em]">
-            Three ways we photograph a day.
-          </h2>
+    <div className="py-8 md:py-14">
+
+      {/* =====================================
+          WEDDING VIDEO SECTION
+      ===================================== */}
+
+      <WeddingBanner />
+
+      {/* =====================================
+          CASSETTE MUSIC PLAYER
+      ===================================== */}
+
+      <MusicPlayer />
+
+      {/* =====================================
+          OUR SERVICES
+      ===================================== */}
+
+      <section
+        className="
+          mx-auto
+          mt-14
+          max-w-[1440px]
+          px-5
+          md:px-10
+          lg:px-16
+        "
+      >
+        <h2
+          className="
+            mb-8
+            font-heading
+            text-4xl
+          "
+        >
+          Our Services
+        </h2>
+
+        <div
+          className="
+            grid
+            gap-8
+            md:grid-cols-2
+          "
+        >
+          {studioServices.map((service) => (
+            <FilmLink
+              key={service.id}
+              to="/services"
+              hash={service.id}
+            >
+              <Image
+                src={service.image}
+                alt={service.imageAlt}
+                focalPointX={0.5}
+                focalPointY={0.35}
+                className="
+                  block
+                  aspect-[4/3]
+                  w-full
+                "
+              />
+
+              <h3
+                className="
+                  my-3
+                  flex
+                  items-center
+                  gap-2
+                  font-heading
+                  text-3xl
+                "
+              >
+                {service.label}
+
+                <ArrowUpRight size={22} />
+              </h3>
+
+              <p>{service.short}</p>
+            </FilmLink>
+          ))}
         </div>
+
+        {/* Outsource services */}
         <FilmLink
           to="/services"
-          className="link-underline font-mono text-[10px] uppercase tracking-[0.22em] text-primary"
+          hash={outsourceService.id}
+          className="
+            mt-8
+            block
+            border-t
+            border-border
+            pt-6
+            font-heading
+            text-3xl
+          "
         >
-          All services
+          {outsourceService.label} ↗
         </FilmLink>
-      </div>
-
-      <div className="mt-12 space-y-16 md:space-y-24">
-        <ServiceStory
-          service={studioServices[0]}
-          eyebrow="Wedding events"
-          imageBox="md:col-span-8"
-          textBox="md:col-span-4 md:pl-6"
-        />
-        <ServiceStory
-          service={studioServices[1]}
-          eyebrow="Pre-wedding"
-          imageBox="md:col-start-9 md:col-span-4"
-          textBox="md:col-start-1 md:col-span-6 md:self-center"
-          portrait
-        />
-        <ServiceStory
-          service={studioServices[2]}
-          eyebrow="Baby shower"
-          imageBox="md:col-start-3 md:col-span-7"
-          textBox="md:col-start-10 md:col-span-3"
-        />
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
