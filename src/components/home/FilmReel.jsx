@@ -10,14 +10,14 @@ export const heroFrames = [
     src: `${BASE}fd7fad4ca1412028d4799ff992ca391e_generated_image.png`,
     alt: "Sample photograph: a couple exchanging a glance during an outdoor ceremony",
     code: "01 · Ceremony",
-    width: "w-[78vw] sm:w-[440px] lg:w-[560px]",
+    width: "w-[78vw] sm:w-[55vw] lg:w-[min(46vw,76dvh)]",
   },
   {
     id: "wind",
     src: `${BASE}60b21dcecea1c77e0d25cdac1e75d561_generated_image.png`,
     alt: "Sample photograph: a windblown pre-wedding portrait on a hillside",
     code: "02 · Pre-wedding",
-    width: "w-[52vw] sm:w-[280px] lg:w-[340px]",
+    width: "w-[52vw] sm:w-[35vw] lg:w-[min(30vw,48dvh)]",
   },
   {
     id: "veil",
@@ -35,13 +35,25 @@ export const heroFrames = [
   },
 ];
 
-function ReelStrip({ frames, decorative = false, monochrome = false }) {
+function ReelStrip({ frames, decorative = false, toned = false }) {
   return (
-    <div className="film-strip relative flex h-full w-max select-none bg-[#0b0b0b]">
-      <div className="film-edge pointer-events-none absolute inset-x-0 top-[3px] h-[7px]" aria-hidden="true" />
-      <div className="film-edge pointer-events-none absolute inset-x-0 bottom-[3px] h-[7px]" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 top-[12px] h-[13px] sprockets" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-[12px] h-[13px] sprockets" aria-hidden="true" />
+    <div className="film-strip relative flex h-full w-max select-none bg-[#090907]">
+      <div
+        className="film-edge pointer-events-none absolute inset-x-0 top-[3px] h-[7px]"
+        aria-hidden="true"
+      />
+      <div
+        className="film-edge pointer-events-none absolute inset-x-0 bottom-[3px] h-[7px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-[12px] h-[13px] sprockets"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-[12px] h-[13px] sprockets"
+        aria-hidden="true"
+      />
       {[0, 1].map((copy) => (
         <div key={copy} className="flex h-full items-stretch">
           {frames.map((frame, index) => (
@@ -53,9 +65,9 @@ function ReelStrip({ frames, decorative = false, monochrome = false }) {
                 src={frame.src}
                 alt={decorative || copy === 1 ? "" : frame.alt}
                 fittingType="fill"
-                className={`h-full w-full ${monochrome ? "grayscale" : ""}`}
+                className={`h-full w-full ${toned ? "saturate-[.72] sepia-[.18]" : ""}`}
               />
-              <span className="pointer-events-none absolute bottom-[42px] left-[17px] font-mono text-[9px] uppercase tracking-[0.22em] text-white/70">
+              <span className="pointer-events-none absolute bottom-[42px] left-[17px] font-mono text-[9px] uppercase tracking-[0.22em] text-white drop-shadow-[0_1px_3px_black]">
                 {frame.code}
               </span>
               <span className="pointer-events-none absolute right-[12px] top-[27px] font-mono text-[7px] tracking-[0.2em] text-white/30">
@@ -98,7 +110,7 @@ export default function FilmReel() {
     : "radial-gradient(circle 0px at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)";
 
   const trackStyle = reduced
-    ? { transform: "translate3d(-25%, 0, 0)" }
+    ? { transform: "translate3d(0, 0, 0)" }
     : {
         animation: "reel-drift 38s linear infinite",
         animationPlayState: paused ? "paused" : "running",
@@ -107,7 +119,7 @@ export default function FilmReel() {
   return (
     <div
       ref={viewportRef}
-      className="relative h-[260px] w-full overflow-hidden bg-foreground sm:h-[330px] lg:h-[470px]"
+      className="relative h-[clamp(8rem,calc(55dvh-11rem),31dvh)] sm:h-[32dvh] w-full overflow-hidden bg-background shadow-2xl lg:h-[min(57dvh,40vw,44rem)]"
       onPointerMove={(event) => reveal(event.clientX, event.clientY)}
       onPointerLeave={() => setPoint((previous) => ({ ...previous, active: false }))}
       onTouchStart={(event) => {
@@ -119,8 +131,8 @@ export default function FilmReel() {
         if (touch) reveal(touch.clientX, touch.clientY, true);
       }}
     >
-      <div className="reel-track absolute inset-0" style={trackStyle}>
-        <ReelStrip frames={heroFrames} monochrome />
+      <div className="reel-track absolute inset-y-0 left-0 w-max" style={trackStyle}>
+        <ReelStrip frames={heroFrames} toned />
       </div>
 
       <div
@@ -132,7 +144,7 @@ export default function FilmReel() {
           maskRepeat: "no-repeat",
         }}
       >
-        <div className="reel-track absolute inset-0" style={trackStyle}>
+        <div className="reel-track absolute inset-y-0 left-0 w-max" style={trackStyle}>
           <ReelStrip frames={heroFrames} decorative />
         </div>
       </div>
@@ -141,7 +153,7 @@ export default function FilmReel() {
         <button
           type="button"
           onClick={() => setPaused((value) => !value)}
-          className="absolute bottom-2 left-2 z-20 border border-white/25 bg-black/40 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-white/80 transition-colors hover:border-white hover:text-white md:bottom-3 md:left-3"
+          className="absolute top-11 right-4 z-20 border border-primary/40 bg-black/75 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-white/80 transition-colors hover:border-primary hover:text-primary"
         >
           {paused ? "Play reel" : "Pause reel"}
         </button>

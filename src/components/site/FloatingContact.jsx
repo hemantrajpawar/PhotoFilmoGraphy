@@ -1,26 +1,14 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useRouterState } from "@tanstack/react-router";
 
-import {
-  X,
-  Instagram,
-  ArrowUpRight,
-} from "lucide-react";
+import { X, Instagram, ArrowUpRight } from "lucide-react";
 
 import FilmLink from "@/components/site/FilmLink";
 
 import { useOverlay } from "@/components/site/OverlayContext";
 
 import { siteConfig } from "@/lib/siteConfig";
-
-// ============================================
-// WHATSAPP ICON
-// ============================================
 
 function WhatsAppIcon({ className = "" }) {
   return (
@@ -80,26 +68,14 @@ function WhatsAppIcon({ className = "" }) {
   );
 }
 
-// ============================================
-// SOCIAL MEDIA FLOATING ITEM
-// ============================================
-
-function SocialItem({
-  open,
-  label,
-  icon,
-  delay,
-  reverseDelay,
-  background,
-  children,
-}) {
+function SocialItem({ open, label, icon, delay, reverseDelay, background, children }) {
   return (
     <div
       aria-hidden={!open}
       className={`
         transition-all
         duration-500
-        ease-[cubic-bezier(0.22,1,0.36,1)]
+        ease-out
         motion-reduce:transition-none
 
         ${
@@ -109,93 +85,27 @@ function SocialItem({
         }
       `}
       style={{
-        transitionDelay: open
-          ? `${delay}ms`
-          : `${reverseDelay}ms`,
+        transitionDelay: open ? `${delay}ms` : `${reverseDelay}ms`,
 
         transformOrigin: "right bottom",
       }}
     >
       {children(
         <>
-          {/* ==================================
-              FLOATING TEXT LABEL
-          ================================== */}
-
-          <span
-            className="
-              flex
-              items-center
-              gap-3
-              whitespace-nowrap
-              rounded-full
-              border
-              border-black/[0.06]
-              bg-white/95
-              px-5
-              py-3
-              text-[#171717]
-              shadow-[0_8px_30px_rgba(0,0,0,0.12)]
-              backdrop-blur-xl
-              transition-all
-              duration-300
-              group-hover:-translate-x-1
-              group-hover:bg-[#171717]
-              group-hover:text-white
-            "
-          >
-            <span
-              className="
-                font-heading
-                text-[21px]
-                leading-none
-                tracking-[-0.01em]
-                md:text-[24px]
-              "
-            >
+          <span className="flex items-center gap-3 whitespace-nowrap rounded-full border border-primary/45 bg-card/95 px-5 py-3 text-foreground shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all duration-300 group-hover:-translate-x-1 group-hover:bg-primary group-hover:text-primary-foreground">
+            <span className="font-heading text-[21px] leading-none tracking-[-0.01em] md:text-[24px]">
               {label}
             </span>
 
             <ArrowUpRight
               aria-hidden="true"
               strokeWidth={1.6}
-              className="
-                h-4
-                w-4
-                transition-transform
-                duration-300
-                group-hover:-translate-y-0.5
-                group-hover:translate-x-0.5
-              "
+              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </span>
 
-          {/* ==================================
-              SOCIAL ICON
-          ================================== */}
-
           <span
-            className="
-              relative
-              flex
-              h-[50px]
-              w-[50px]
-              shrink-0
-              items-center
-              justify-center
-              rounded-full
-              text-white
-              shadow-[0_8px_25px_rgba(0,0,0,0.2)]
-              transition-all
-              duration-500
-              group-hover:-translate-y-1
-              group-hover:scale-110
-              group-hover:rotate-[8deg]
-              group-active:scale-95
-              motion-reduce:transition-none
-              md:h-[56px]
-              md:w-[56px]
-            "
+            className="relative flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full text-primary shadow-[0_8px_25px_rgba(0,0,0,0.2)] transition-all duration-500 group-hover:-translate-y-1 group-hover:scale-110 group-hover:rotate-[8deg] group-active:scale-95 motion-reduce:transition-none md:h-[56px] md:w-[56px]"
             style={{
               background,
             }}
@@ -204,40 +114,18 @@ function SocialItem({
 
             <span
               aria-hidden="true"
-              className="
-                pointer-events-none
-                absolute
-                inset-[2px]
-                rounded-full
-                border
-                border-white/20
-                bg-gradient-to-b
-                from-white/15
-                to-transparent
-              "
+              className="pointer-events-none absolute inset-[2px] rounded-full border border-primary/60 bg-gradient-to-b from-white/15 to-transparent"
             />
 
-            <span
-              className="
-                relative
-                z-10
-                transition-transform
-                duration-300
-                group-hover:scale-105
-              "
-            >
+            <span className="relative z-10 transition-transform duration-300 group-hover:scale-105">
               {icon}
             </span>
           </span>
-        </>
+        </>,
       )}
     </div>
   );
 }
-
-// ============================================
-// MAIN FLOATING CONTACT COMPONENT
-// ============================================
 
 export default function FloatingContact() {
   const [open, setOpen] = useState(false);
@@ -252,25 +140,11 @@ export default function FloatingContact() {
     select: (state) => state.location.pathname,
   });
 
-  // ==========================================
-  // INSTAGRAM CONFIGURATION
-  // ==========================================
-
-  const instagramURL =
-    siteConfig.contact.instagram ||
-    "https://www.instagram.com/";
-
-  // ==========================================
-  // CLOSE MENU
-  // ==========================================
+  const instagramURL = siteConfig.contact.instagram || "https://www.instagram.com/";
 
   const closeMenu = () => {
     setOpen(false);
   };
-
-  // ==========================================
-  // ESCAPE KEY AND OUTSIDE CLICK
-  // ==========================================
 
   useEffect(() => {
     if (!open) return;
@@ -284,54 +158,27 @@ export default function FloatingContact() {
     };
 
     const handlePointerDown = (event) => {
-      if (
-        wrapRef.current &&
-        !wrapRef.current.contains(event.target)
-      ) {
+      if (wrapRef.current && !wrapRef.current.contains(event.target)) {
         setOpen(false);
       }
     };
 
-    document.addEventListener(
-      "keydown",
-      handleKeyDown
-    );
+    document.addEventListener("keydown", handleKeyDown);
 
-    document.addEventListener(
-      "pointerdown",
-      handlePointerDown
-    );
+    document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
-      document.removeEventListener(
-        "keydown",
-        handleKeyDown
-      );
+      document.removeEventListener("keydown", handleKeyDown);
 
-      document.removeEventListener(
-        "pointerdown",
-        handlePointerDown
-      );
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
   }, [open]);
-
-  // ==========================================
-  // CLOSE ON ROUTE CHANGE
-  // ==========================================
 
   useEffect(() => {
     setOpen(false);
   }, [pathname, lightboxOpen]);
 
-  // ==========================================
-  // HIDE DURING GALLERY LIGHTBOX
-  // ==========================================
-
   if (lightboxOpen) return null;
-
-  // ==========================================
-  // COMMON LINK STYLING
-  // ==========================================
 
   const socialLinkStyle = `
     group
@@ -343,30 +190,16 @@ export default function FloatingContact() {
     rounded-full
     outline-none
     focus-visible:ring-2
-    focus-visible:ring-[#842e3b]
-    focus-visible:ring-offset-4
+    focus-visible:ring-primary
+    focus-visible:ring-offset-4 ring-offset-background
     md:gap-4
   `;
 
   return (
     <div
       ref={wrapRef}
-      className="
-        fixed
-        bottom-5
-        right-5
-        z-[95]
-        flex
-        flex-col
-        items-end
-        md:bottom-8
-        md:right-8
-      "
+      className="fixed bottom-5 right-5 z-[95] flex flex-col items-end md:bottom-8 md:right-8"
     >
-      {/* =====================================
-          SOCIAL MEDIA MENU
-      ===================================== */}
-
       <div
         id="floating-social-menu"
         className={`
@@ -380,42 +213,20 @@ export default function FloatingContact() {
           items-end
           gap-4
 
-          ${
-            open
-              ? "pointer-events-auto"
-              : "pointer-events-none"
-          }
+          ${open ? "pointer-events-auto" : "pointer-events-none"}
         `}
       >
-        {/* ===================================
-            INSTAGRAM
-        =================================== */}
-
         <SocialItem
           open={open}
           label="Instagram"
           delay={120}
           reverseDelay={0}
-          background="
-            radial-gradient(
-              circle at 30% 105%,
-              #fdf497 0%,
-              #fdf497 5%,
-              #fd5949 35%,
-              #d6249f 65%,
-              #285aeb 95%
-            )
-          "
+          background="linear-gradient(140deg, hsl(var(--accent)), hsl(var(--card)))"
           icon={
             <Instagram
               aria-hidden="true"
               strokeWidth={1.8}
-              className="
-                h-[25px]
-                w-[25px]
-                md:h-[28px]
-                md:w-[28px]
-              "
+              className="h-[25px] w-[25px] md:h-[28px] md:w-[28px]"
             />
           }
         >
@@ -434,33 +245,13 @@ export default function FloatingContact() {
           )}
         </SocialItem>
 
-        {/* ===================================
-            WHATSAPP
-        =================================== */}
-
         <SocialItem
           open={open}
           label="WhatsApp"
           delay={30}
           reverseDelay={70}
-          background="
-            linear-gradient(
-              145deg,
-              #2ed573 0%,
-              #25D366 45%,
-              #128C7E 100%
-            )
-          "
-          icon={
-            <WhatsAppIcon
-              className="
-                h-[25px]
-                w-[25px]
-                md:h-[28px]
-                md:w-[28px]
-              "
-            />
-          }
+          background="linear-gradient(140deg, hsl(var(--accent)), hsl(var(--card)))"
+          icon={<WhatsAppIcon className="h-[25px] w-[25px] md:h-[28px] md:w-[28px]" />}
         >
           {(content) => (
             <FilmLink
@@ -476,10 +267,6 @@ export default function FloatingContact() {
         </SocialItem>
       </div>
 
-      {/* =====================================
-          MAIN SAY HI BUTTON
-      ===================================== */}
-
       <button
         ref={buttonRef}
         type="button"
@@ -488,11 +275,7 @@ export default function FloatingContact() {
         }}
         aria-expanded={open}
         aria-controls="floating-social-menu"
-        aria-label={
-          open
-            ? "Close social links"
-            : "Contact the studio"
-        }
+        aria-label={open ? "Close social links" : "Contact the studio"}
         className={`
           group
           relative
@@ -502,15 +285,15 @@ export default function FloatingContact() {
           items-center
           justify-center
           overflow-visible
-          text-white
+          text-primary
           shadow-[0_8px_28px_rgba(0,0,0,0.22)]
           outline-none
           transition-all
           duration-500
-          ease-[cubic-bezier(0.22,1,0.36,1)]
+          ease-out
           focus-visible:ring-2
-          focus-visible:ring-[#842e3b]
-          focus-visible:ring-offset-4
+          focus-visible:ring-primary
+          focus-visible:ring-offset-4 ring-offset-background
           active:scale-95
           motion-reduce:transition-none
           md:h-[56px]
@@ -518,34 +301,11 @@ export default function FloatingContact() {
 
           ${
             open
-              ? "rotate-90 rounded-full bg-[#842e3b]"
-              : "rotate-0 rounded-[4px] bg-[#111111] hover:rounded-2xl hover:bg-[#842e3b]"
+              ? "rotate-90 rounded-full bg-card border border-primary"
+              : "rotate-0 rounded-full border border-primary/60 bg-background hover:bg-primary hover:text-primary-foreground"
           }
         `}
       >
-        {/* ===================================
-            SUBTLE ATTENTION RING
-        =================================== */}
-
-        {!open && (
-          <span
-            aria-hidden="true"
-            className="
-              pointer-events-none
-              absolute
-              inset-0
-              rounded-[4px]
-              border
-              border-[#842e3b]/30
-              motion-safe:animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite]
-            "
-          />
-        )}
-
-        {/* ===================================
-            SAY HI TEXT
-        =================================== */}
-
         <span
           aria-hidden="true"
           className={`
@@ -561,19 +321,11 @@ export default function FloatingContact() {
             motion-reduce:transition-none
             md:text-[10px]
 
-            ${
-              open
-                ? "scale-50 opacity-0"
-                : "scale-100 opacity-100"
-            }
+            ${open ? "scale-50 opacity-0" : "scale-100 opacity-100"}
           `}
         >
           Say Hi
         </span>
-
-        {/* ===================================
-            CLOSE ICON
-        =================================== */}
 
         <X
           aria-hidden="true"
@@ -586,11 +338,7 @@ export default function FloatingContact() {
             duration-500
             motion-reduce:transition-none
 
-            ${
-              open
-                ? "rotate-0 scale-100 opacity-100"
-                : "-rotate-90 scale-50 opacity-0"
-            }
+            ${open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"}
           `}
         />
       </button>

@@ -55,7 +55,7 @@ export default function Lightbox({ items, index, onClose, onPrev, onNext }) {
       role="dialog"
       aria-modal="true"
       aria-label={`Gallery image ${index + 1} of ${items.length}`}
-      className="fixed inset-0 z-[180] flex flex-col bg-[#0b0b0b] text-[#f7f4ee]"
+      className="fixed inset-0 z-[180] flex flex-col bg-background text-foreground"
       onTouchStart={(event) => {
         touchStartX.current = event.touches[0]?.clientX ?? null;
       }}
@@ -71,14 +71,14 @@ export default function Lightbox({ items, index, onClose, onPrev, onNext }) {
       }}
     >
       <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3 md:px-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/55">
+        <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-primary">
           {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </p>
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="flex items-center gap-2 border border-white/25 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80 transition-colors hover:border-white hover:text-white"
+          className="flex items-center gap-2 border border-primary/45 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80 transition-colors hover:border-primary hover:text-primary"
         >
           <X className="h-4 w-4" aria-hidden="true" />
           Close
@@ -90,7 +90,7 @@ export default function Lightbox({ items, index, onClose, onPrev, onNext }) {
           type="button"
           onClick={onPrev}
           aria-label="Previous image"
-          className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/40 text-white/80 transition-colors hover:border-white hover:text-white md:left-4"
+          className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center border border-primary/45 bg-black/40 text-white/80 transition-colors hover:border-primary hover:text-primary md:left-4"
         >
           <ChevronLeft className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -101,17 +101,15 @@ export default function Lightbox({ items, index, onClose, onPrev, onNext }) {
           type="button"
           onClick={onNext}
           aria-label="Next image"
-          className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/40 text-white/80 transition-colors hover:border-white hover:text-white md:right-4"
+          className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center border border-primary/45 bg-black/40 text-white/80 transition-colors hover:border-primary hover:text-primary md:right-4"
         >
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
       <div className="shrink-0 border-t border-white/10 px-4 py-4 md:px-6">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
-          {item.caption}
-        </p>
-        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-white/45">{item.alt}</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">{item.caption}</p>
+        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">{item.alt}</p>
       </div>
     </div>
   );

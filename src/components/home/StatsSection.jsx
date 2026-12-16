@@ -44,27 +44,23 @@ export default function StatsSection() {
   }, [reduced]);
 
   return (
-    <section ref={ref} className="mx-auto max-w-[1600px] px-5 py-20 md:px-8 md:py-28 lg:px-12">
-      <div className="grid gap-10 md:grid-cols-2 md:divide-x md:divide-border">
-        <div className="md:pr-10 lg:pr-16">
-          <p className="font-heading text-[clamp(3.6rem,9vw,7rem)] leading-none tracking-[-0.03em] tabular-nums">
-            <span className="inline-block min-w-[1ch]">{years}</span>
-          </p>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-foreground/70">
-            years of studio work — on location, out on the road, and in other people's living
-            rooms.
-          </p>
+    <dl ref={ref} className="flex items-center gap-6 sm:gap-14">
+      {[
+        [years, "Years in the studio"],
+        [orders + "+", "Stories captured"],
+      ].map(([value, label]) => (
+        <div
+          key={label}
+          className="flex flex-col-reverse gap-1 sm:flex-row-reverse sm:items-center sm:gap-4"
+        >
+          <dt className="max-w-[8rem] font-mono text-[9px] uppercase tracking-[0.13em] text-muted-foreground sm:text-[10px]">
+            {label}
+          </dt>
+          <dd className="font-heading text-[clamp(2rem,5.5dvh,4rem)] leading-none text-primary tabular-nums">
+            {value}
+          </dd>
         </div>
-        <div className="md:pl-10 lg:pl-16">
-          <p className="font-heading text-[clamp(3.6rem,9vw,7rem)] leading-none tracking-[-0.03em] tabular-nums">
-            <span className="inline-block min-w-[3ch]">{orders}</span>
-            <span className="text-primary">+</span>
-          </p>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-foreground/70">
-            orders photographed — weddings, portraits, and family celebrations.
-          </p>
-        </div>
-      </div>
-    </section>
+      ))}
+    </dl>
   );
 }

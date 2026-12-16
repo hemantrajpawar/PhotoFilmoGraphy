@@ -133,7 +133,7 @@ export function FilmTransitionProvider({ children }) {
         {strips.map((strip) => (
           <div
             key={strip.id}
-            className="film-strip absolute overflow-hidden bg-[#0b0b0b] shadow-[inset_0_1px_0_rgba(247,244,238,0.14),inset_0_-1px_0_rgba(0,0,0,0.6),0_30px_90px_-20px_rgba(0,0,0,0.85)]"
+            className="film-strip absolute overflow-hidden bg-background shadow-[inset_0_1px_0_rgba(247,244,238,0.14),inset_0_-1px_0_rgba(0,0,0,0.6),0_30px_90px_-20px_rgba(0,0,0,0.85)]"
             style={{
               left: "-15vw",
               width: "130vw",

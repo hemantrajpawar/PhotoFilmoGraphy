@@ -1,4 +1,5 @@
-import ParallaxImage from "@/components/site/ParallaxImage";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { galleryImages } from "@/lib/galleryData";
 import Reveal from "@/components/site/Reveal";
 
 const POINTS = [
@@ -20,46 +21,48 @@ const POINTS = [
   },
 ];
 
-const IMAGE =
-  "/images/cea0db9d9e45cf9a31ea5da75f7fcddb_generated_image.png";
+const moment = galleryImages.find((image) => image.id === "rings");
 
 export default function WhyUs() {
   return (
-    <section className="border-y border-border bg-secondary/50">
-      <div className="mx-auto grid max-w-[1600px] gap-12 px-5 py-20 md:grid-cols-12 md:gap-10 md:px-8 md:py-24 lg:px-12">
+    <section className="scene bg-card">
+      <div className="wrap grid items-center gap-4 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-6">
-          <p className="eyebrow">02 — Working together</p>
+          <p className="eyebrow">02 — The approach</p>
           <h2 className="mt-4 max-w-lg font-heading text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.02] tracking-[-0.02em]">
-            What it feels like to work with us.
+            Working <em className="text-primary">with us.</em>
           </h2>
 
-          <ul className="mt-10 space-y-7">
+          <Accordion type="single" defaultValue="0" collapsible className="mt-[3dvh] border-t">
             {POINTS.map((point, index) => (
-              <li key={point.title} className="grid grid-cols-[auto_1fr] gap-5 border-t border-border pt-5">
-                <span className="pt-1 font-mono text-[10px] tracking-[0.18em] text-primary">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <p className="font-heading text-xl leading-tight md:text-[22px]">{point.title}</p>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-foreground/70">
-                    {point.body}
-                  </p>
-                </div>
-              </li>
+              <AccordionItem key={point.title} value={String(index)}>
+                <AccordionTrigger className="gap-3 py-[1.45dvh] md:py-[1.8dvh] font-heading text-xl leading-tight hover:text-primary hover:no-underline md:text-2xl data-[state=open]:text-primary">
+                  <span>
+                    <span className="mr-4 align-middle font-mono text-[10px] tracking-wider text-primary">
+                      0{index + 1}
+                    </span>
+                    {point.title}
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="max-w-lg pl-8 text-sm leading-relaxed text-foreground/75">
+                  {point.body}
+                </AccordionContent>
+              </AccordionItem>
             ))}
-          </ul>
+          </Accordion>
         </div>
 
-        <div className="md:col-span-6 md:pl-4">
+        <div className="compact-detail md:col-span-6 md:pl-4">
           <Reveal>
-            <ParallaxImage
-              src={IMAGE}
-              alt="Sample photograph: a photographer adjusting a camera on a tripod at a venue, guests blurred behind"
-              className="aspect-[4/5] w-full"
+            <img
+              src={moment.src}
+              alt={moment.alt}
+              loading="lazy"
+              className="h-[clamp(5rem,calc(66dvh-22rem),24dvh)] w-full object-cover md:h-[65dvh]"
             />
           </Reveal>
-          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            Behind the scenes — setting up before the guests arrive
+          <p className="mt-3 hidden font-mono md:block text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            The exchange of rings — a moment in close-up
           </p>
         </div>
       </div>

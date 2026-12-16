@@ -1,31 +1,14 @@
-import {
-  ArrowUp,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 import FilmLink from "@/components/site/FilmLink";
 
 import FooterPhotoMotion from "@/components/site/FooterPhotoMotion";
 
-import {
-  configuredChannels,
-  siteConfig,
-} from "@/lib/siteConfig";
+import { configuredChannels, siteConfig } from "@/lib/siteConfig";
 
-import {
-  outsourceService,
-  studioServices,
-} from "@/lib/servicesData";
-
-// ============================================
-// FOOTER BACKGROUND COLOUR
-// ============================================
+import { outsourceService, studioServices } from "@/lib/servicesData";
 
 const FOOTER_BLACK = "#080808";
-
-// ============================================
-// TORN PAPER EDGE
-// ============================================
 
 function TornPaperEdge() {
   const tornPath = `
@@ -86,56 +69,19 @@ function TornPaperEdge() {
   return (
     <div
       aria-hidden="true"
-      className="
-        pointer-events-none
-        relative
-        -mb-px
-        h-[65px]
-        w-full
-        select-none
-        overflow-hidden
-        md:h-[95px]
-        lg:h-[125px]
-      "
+      className="pointer-events-none relative -mb-px h-[clamp(2rem,calc(25dvh-7rem),3.5rem)] w-full select-none overflow-hidden md:h-[95px] lg:h-[125px]"
     >
-      <svg
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        className="
-          absolute
-          inset-0
-          h-full
-          w-full
-        "
-      >
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
         <defs>
           {/* PAPER SHADOW */}
 
-          <filter
-            id="footerPaperShadow"
-            x="-10%"
-            y="-50%"
-            width="120%"
-            height="200%"
-          >
-            <feDropShadow
-              dx="0"
-              dy="-3"
-              stdDeviation="3"
-              floodColor="#000000"
-              floodOpacity="0.18"
-            />
+          <filter id="footerPaperShadow" x="-10%" y="-50%" width="120%" height="200%">
+            <feDropShadow dx="0" dy="-3" stdDeviation="3" floodColor="#000000" floodOpacity="0.18" />
           </filter>
 
           {/* NATURAL PAPER TEXTURE */}
 
-          <filter
-            id="footerPaperTexture"
-            x="-5%"
-            y="-20%"
-            width="110%"
-            height="140%"
-          >
+          <filter id="footerPaperTexture" x="-5%" y="-20%" width="110%" height="140%">
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.35"
@@ -156,66 +102,35 @@ function TornPaperEdge() {
 
         {/* GREY PAPER BACKING */}
 
-        <path
-          d={tornPath}
-          fill="#d1d1d1"
-          transform="translate(0,-9)"
-          filter="url(#footerPaperShadow)"
-        />
+        <path d={tornPath} fill="#917849" transform="translate(0,-9)" filter="url(#footerPaperShadow)" />
 
         {/* WHITE TORN PAPER */}
 
         <path
           d={tornPath}
-          fill="#ffffff"
+          fill="hsl(var(--primary))"
           transform="translate(0,-6)"
           filter="url(#footerPaperTexture)"
         />
 
         {/* BLACK TORN PAPER */}
 
-        <path
-          d={tornPath}
-          fill={FOOTER_BLACK}
-        />
+        <path d={tornPath} fill={FOOTER_BLACK} />
 
         {/* SEAMLESS FOOTER CONNECTION */}
 
-        <rect
-          x="0"
-          y="95"
-          width="1440"
-          height="25"
-          fill={FOOTER_BLACK}
-        />
+        <rect x="0" y="95" width="1440" height="25" fill={FOOTER_BLACK} />
       </svg>
     </div>
   );
 }
 
-// ============================================
-// CINEMATIC FOOTER ILLUSTRATION
-// ============================================
-
 function CinemaIllustration() {
   return (
     <div
       aria-hidden="true"
-      className="
-        relative
-        mt-8
-        flex
-        w-full
-        items-end
-        justify-start
-        md:mt-10
-        lg:mt-12
-      "
+      className="absolute bottom-0 right-[8%] flex w-24 items-end justify-start md:relative md:right-0 md:mt-6 md:w-full"
     >
-      {/* =====================================
-          FILM REEL AND CLAPPERBOARD
-      ===================================== */}
-
       <img
         src="/images/footer-cinema.png"
         alt=""
@@ -224,45 +139,11 @@ function CinemaIllustration() {
         loading="lazy"
         decoding="async"
         draggable={false}
-        className="
-          block
-          h-auto
-          w-full
-          max-w-[165px]
-          select-none
-          object-contain
-          object-left-bottom
-
-          opacity-75
-          invert
-          mix-blend-screen
-
-          transition-all
-          duration-700
-          ease-out
-
-          hover:opacity-100
-
-          motion-safe:hover:-translate-y-2
-          motion-safe:hover:rotate-[-4deg]
-          motion-safe:hover:scale-105
-
-          motion-reduce:transition-none
-
-          sm:max-w-[180px]
-          md:max-w-[200px]
-          lg:max-w-[230px]
-          xl:max-w-[250px]
-          2xl:max-w-[280px]
-        "
+        className="block h-auto w-full max-w-[165px] select-none object-contain object-left-bottom opacity-80 invert sepia mix-blend-screen transition-all duration-700 ease-out hover:opacity-100 motion-safe:hover:-translate-y-2 motion-safe:hover:rotate-[-4deg] motion-safe:hover:scale-105 motion-reduce:transition-none sm:max-w-[180px] md:max-w-[200px] lg:max-w-[230px] xl:max-w-[250px] 2xl:max-w-[280px]"
       />
     </div>
   );
 }
-
-// ============================================
-// EXPLORE NAVIGATION LINKS
-// ============================================
 
 const exploreLinks = [
   {
@@ -285,15 +166,7 @@ const exploreLinks = [
     label: "Testimonials",
     to: "/testimonials",
   },
-  {
-    label: "WhatsApp",
-    to: "whatsapp",
-  },
 ];
-
-// ============================================
-// COMMON FOOTER STYLING
-// ============================================
 
 const footerLinkStyle = `
   group
@@ -304,10 +177,10 @@ const footerLinkStyle = `
   text-[14px]
   font-normal
   leading-relaxed
-  text-white/75
+  text-foreground/75
   transition-all
   duration-300
-  hover:text-white
+  hover:text-primary
   hover:translate-x-1
   motion-reduce:transition-none
   motion-reduce:hover:translate-x-0
@@ -316,41 +189,24 @@ const footerLinkStyle = `
 `;
 
 const footerHeadingStyle = `
-  mb-6
+  mb-2
   font-mono
   text-[10px]
   font-medium
   uppercase
   tracking-[0.25em]
-  text-white
-  md:mb-8
+  text-primary
+  md:mb-5
   md:text-[11px]
 `;
-
-// ============================================
-// MAIN SITE FOOTER
-// ============================================
 
 export default function SiteFooter() {
   const channels = configuredChannels();
 
-  // ==========================================
-  // REMOVE WEDDING FROM GENERAL SERVICES
-  // ==========================================
-
-  const remainingServices = studioServices.filter(
-    (service) =>
-      service.id !== "wedding-events"
-  );
-
-  // ==========================================
-  // SCROLL TO TOP
-  // ==========================================
+  const remainingServices = studioServices.filter((service) => service.id !== "wedding-events");
 
   const scrollToTop = () => {
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     window.scrollTo({
       top: 0,
@@ -359,220 +215,57 @@ export default function SiteFooter() {
   };
 
   return (
-    <footer
-      className="
-        relative
-        isolate
-        w-full
-        overflow-hidden
-        bg-[#f7f4ef]
-      "
-    >
-      {/* =====================================
-          SCROLLING PHOTOGRAPHY STRIP
-      ===================================== */}
-
+    <footer className="relative isolate w-full overflow-hidden bg-card scene justify-start">
       <FooterPhotoMotion />
-
-      {/* =====================================
-          PHOTOGRAPHY STRIP VISIBLE SPACE
-      ===================================== */}
 
       <div
         aria-hidden="true"
-        className="
-          relative
-          h-[72px]
-          w-full
-          md:h-[95px]
-          lg:h-[120px]
-        "
+        className="relative shrink-0 h-[clamp(1.75rem,calc(45dvh-14rem),4.25rem)] w-full md:h-[95px] lg:h-[120px]"
       />
-
-      {/* =====================================
-          TORN PAPER EDGE
-      ===================================== */}
 
       <div className="relative z-10">
         <TornPaperEdge />
       </div>
 
-      {/* =====================================
-          BLACK FOOTER BACKGROUND
-      ===================================== */}
-
       <div
-        className="
-          relative
-          z-10
-          -mt-px
-          text-white
-        "
+        className="relative z-10 -mt-px text-foreground flex flex-1 flex-col justify-center"
         style={{
           backgroundColor: FOOTER_BLACK,
         }}
       >
-        <div
-          className="
-            mx-auto
-            max-w-[1920px]
-            px-6
-            pb-8
-            pt-12
-            sm:px-10
-            md:px-12
-            md:pb-10
-            md:pt-16
-            lg:px-16
-            xl:px-24
-            2xl:px-28
-          "
-        >
-          {/* ===================================
-              MAIN FOOTER GRID
-          =================================== */}
-
-          <div
-            className="
-              grid
-              grid-cols-2
-              items-start
-              gap-x-6
-              gap-y-12
-              md:grid-cols-12
-              md:gap-x-6
-              md:gap-y-14
-              lg:gap-x-10
-              xl:gap-x-12
-            "
-          >
-            {/* =================================
-                COMPANY BRANDING
-            ================================= */}
-
-            <div
-              className="
-                col-span-2
-                min-w-0
-                md:col-span-5
-              "
-            >
+        <div className="mx-auto w-full max-w-[1600px] px-5 pb-5 pt-2 sm:px-10 md:px-12 md:pb-8 md:pt-8 lg:px-16 xl:px-24 2xl:px-28">
+          <div className="grid grid-cols-2 items-start gap-x-4 gap-y-[min(2.8dvh,1.25rem)] md:grid-cols-12 md:gap-x-6 md:gap-y-14 lg:gap-x-10 xl:gap-x-12">
+            <div className="col-span-2 min-w-0 md:col-span-5">
               {/* COMPANY NAME */}
 
               <FilmLink
                 to="/"
                 aria-label="Feelora Films and Photography home"
-                className="
-                  group
-                  inline-flex
-                  flex-col
-                  items-start
-                "
+                className="group inline-flex flex-col items-start"
               >
-                <span
-                  className="
-                    font-heading
-                    text-[clamp(4rem,7vw,8rem)]
-                    font-normal
-                    leading-[0.95]
-                    tracking-[-0.045em]
-                    text-white
-                    transition-opacity
-                    duration-500
-                    group-hover:opacity-80
-                  "
-                >
+                <span className="font-heading text-[clamp(2.8rem,7vw,8rem)] font-normal leading-[0.95] tracking-[-0.045em] text-foreground transition-opacity duration-500 group-hover:opacity-80">
                   Feelora
                 </span>
 
-                <span
-                  className="
-                    mt-5
-                    font-mono
-                    text-[9px]
-                    uppercase
-                    tracking-[0.32em]
-                    text-white/70
-                    md:text-[10px]
-                  "
-                >
+                <span className="mt-2 font-mono text-[9px] uppercase tracking-[0.32em] text-foreground/70 md:text-[10px]">
                   Films and Photography
                 </span>
               </FilmLink>
 
               {/* STUDIO DESCRIPTION */}
 
-              <p
-                className="
-                  mt-8
-                  max-w-[390px]
-                  text-[14px]
-                  font-normal
-                  leading-[1.85]
-                  text-white/65
-                  md:text-[15px]
-                  xl:text-[16px]
-                "
-              >
+              <p className="footer-intro mt-3 max-w-[390px] text-sm font-normal leading-relaxed md:mt-6 text-foreground/65 md:text-[15px] xl:text-[16px]">
                 {siteConfig.studio.description}
               </p>
-
-              {/* ENQUIRY BUTTON */}
-
-              <FilmLink
-                to="whatsapp"
-                search={{
-                  intent: "quote",
-                }}
-                className="
-                  group
-                  mt-8
-                  inline-flex
-                  items-center
-                  justify-center
-                  gap-4
-                  border
-                  border-white/40
-                  px-7
-                  py-4
-                  font-mono
-                  text-[10px]
-                  uppercase
-                  tracking-[0.22em]
-                  text-white
-                  transition-all
-                  duration-500
-                  hover:border-white
-                  hover:bg-white
-                  hover:text-black
-                "
-              >
-                Enquire Now
-              </FilmLink>
             </div>
 
-            {/* =================================
-                EXPLORE LINKS
-            ================================= */}
+            <div className="col-span-1 min-w-0 md:col-span-2">
+              <h3 className={footerHeadingStyle}>Explore</h3>
 
-            <div
-              className="
-                col-span-1
-                min-w-0
-                md:col-span-2
-              "
-            >
-              <h3 className={footerHeadingStyle}>
-                Explore
-              </h3>
-
-              <ul className="space-y-4">
+              <ul className="space-y-1 md:space-y-3">
                 {exploreLinks.map((link) => (
                   <li key={link.to}>
-                    <FilmLink
-                      to={link.to}
-                      className={footerLinkStyle}
-                    >
+                    <FilmLink to={link.to} className={footerLinkStyle}>
                       {link.label}
                     </FilmLink>
                   </li>
@@ -580,114 +273,53 @@ export default function SiteFooter() {
               </ul>
             </div>
 
-            {/* =================================
-                SERVICES LINKS
-            ================================= */}
+            <div className="col-span-1 min-w-0 md:col-span-3">
+              <h3 className={footerHeadingStyle}>Services</h3>
 
-            <div
-              className="
-                col-span-1
-                min-w-0
-                md:col-span-3
-              "
-            >
-              <h3 className={footerHeadingStyle}>
-                Services
-              </h3>
-
-              <ul className="space-y-4">
-                {remainingServices.map(
-                  (service) => (
-                    <li key={service.id}>
-                      <FilmLink
-                        to="/services"
-                        hash={service.id}
-                        className={footerLinkStyle}
-                      >
-                        {service.label}
-                      </FilmLink>
-                    </li>
-                  )
-                )}
+              <ul className="space-y-1 md:space-y-3">
+                {remainingServices.map((service) => (
+                  <li key={service.id}>
+                    <FilmLink to="/services" hash={service.id} className={footerLinkStyle}>
+                      {service.label}
+                    </FilmLink>
+                  </li>
+                ))}
 
                 {/* PHOTOGRAPHY AND FILM SUPPORT */}
 
                 <li>
-                  <FilmLink
-                    to="/services"
-                    hash={outsourceService.id}
-                    className={footerLinkStyle}
-                  >
+                  <FilmLink to="/services" hash={outsourceService.id} className={footerLinkStyle}>
                     {outsourceService.label}
                   </FilmLink>
                 </li>
               </ul>
             </div>
 
-            {/* =================================
-                STUDIO AND SOCIAL LINKS
-            ================================= */}
+            <div className="relative col-span-2 min-w-0 md:col-span-2">
+              <h3 className={footerHeadingStyle}>Studio</h3>
 
-            <div
-              className="
-                col-span-2
-                min-w-0
-                md:col-span-2
-              "
-            >
-              <h3 className={footerHeadingStyle}>
-                Studio
-              </h3>
-
-              <ul className="space-y-4">
+              <ul className="space-y-1 md:space-y-3">
                 {/* CONFIGURED CONTACT CHANNELS */}
 
                 {channels.map((channel) => (
                   <li key={channel.key}>
                     <a
                       href={channel.href}
-                      target={
-                        channel.href.startsWith(
-                          "http"
-                        )
-                          ? "_blank"
-                          : undefined
-                      }
+                      target={channel.href.startsWith("http") ? "_blank" : undefined}
                       rel="noopener noreferrer"
                       className={footerLinkStyle}
                     >
-                      <span>
-                        {channel.label}
-                      </span>
+                      <span>{channel.label}</span>
 
                       <ArrowUpRight
                         aria-hidden="true"
                         size={14}
                         strokeWidth={1.5}
-                        className="
-                          shrink-0
-                          opacity-40
-                          transition-all
-                          duration-300
-                          group-hover:-translate-y-0.5
-                          group-hover:translate-x-0.5
-                          group-hover:opacity-100
-                        "
+                        className="shrink-0 opacity-40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
                       />
                     </a>
                   </li>
                 ))}
-
-                {/* GET IN TOUCH */}
-
-                <li>
-                  <FilmLink
-                    to="whatsapp"
-                    className={footerLinkStyle}
-                  >
-                    Get in Touch
-                  </FilmLink>
-                </li>
 
                 {/* BOOK A DATE */}
 
@@ -704,57 +336,20 @@ export default function SiteFooter() {
                 </li>
               </ul>
 
-              {/* =================================
-                  NEW CINEMATIC ILLUSTRATION
-                  BOTTOM RIGHT FREE SPACE
-              ================================= */}
-
               <CinemaIllustration />
             </div>
           </div>
 
-          {/* ===================================
-              FOOTER COPYRIGHT SECTION
-          =================================== */}
-
-          <div
-            className="
-              mt-12
-              flex
-              flex-col
-              gap-6
-              border-t
-              border-white/15
-              pt-7
-              text-[12px]
-              text-white/55
-              md:mt-16
-              md:flex-row
-              md:items-center
-              md:justify-between
-            "
-          >
+          <div className="mt-5 flex items-center justify-between gap-2 border-t border-border pt-4 text-[12px] text-foreground/55 md:mt-8 md:flex-row md:flex-nowrap md:items-center md:justify-between">
             {/* COPYRIGHT */}
 
-            <p className="leading-relaxed">
-              © {new Date().getFullYear()}{" "}
-              Feelora Films and Photography.
-              All rights reserved.
+            <p className="max-w-[55%]  leading-relaxed">
+              © {new Date().getFullYear()} Feelora Films and Photography.
             </p>
 
             {/* TRAVEL INFORMATION */}
 
-            <p
-              className="
-                font-mono
-                text-[9px]
-                uppercase
-                leading-relaxed
-                tracking-[0.18em]
-                text-white/50
-                md:text-[10px]
-              "
-            >
+            <p className="hidden font-mono text-[9px] uppercase leading-relaxed tracking-[0.18em] md:block text-foreground/50 md:text-[10px]">
               {siteConfig.studio.travel}
             </p>
 
@@ -764,50 +359,12 @@ export default function SiteFooter() {
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="
-                group
-                inline-flex
-                w-fit
-                items-center
-                gap-3
-                pr-14
-                font-mono
-                text-[9px]
-                uppercase
-                tracking-[0.18em]
-                text-white/60
-                transition-colors
-                duration-300
-                hover:text-white
-                md:text-[10px]
-              "
+              className="group inline-flex w-fit items-center gap-2 pr-14 font-mono text-[9px] uppercase tracking-[0.18em] text-foreground/60 transition-colors duration-300 hover:text-primary md:text-[10px]"
             >
-              Back to Top
+              <span className="hidden sm:inline">Back to top</span>
 
-              <span
-                className="
-                  flex
-                  h-9
-                  w-9
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-white/25
-                  transition-all
-                  duration-300
-                  group-hover:-translate-y-1
-                  group-hover:border-white
-                  group-hover:bg-white
-                  group-hover:text-black
-                "
-              >
-                <ArrowUp
-                  size={16}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-primary group-hover:bg-primary group-hover:text-black">
+                <ArrowUp size={16} strokeWidth={1.5} aria-hidden="true" />
               </span>
             </button>
           </div>

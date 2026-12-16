@@ -1,7 +1,4 @@
-import {
-  useEffect,
-  useRef,
-} from "react";
+import { useEffect, useRef } from "react";
 
 import { galleryImages } from "@/lib/galleryData";
 
@@ -9,14 +6,8 @@ import useReducedMotion from "@/lib/useReducedMotion";
 
 import sheet from "@/film-sheet.png";
 
-// ============================================
-// SMALL CINEMATIC STUDIO SPOTLIGHT
-// ============================================
-
 function Lamp({ right = false }) {
-  const beamId = right
-    ? "filmBeamRight"
-    : "filmBeamLeft";
+  const beamId = right ? "filmBeamRight" : "filmBeamLeft";
 
   return (
     <svg
@@ -27,61 +18,27 @@ function Lamp({ right = false }) {
         absolute
         top-0
         z-[2]
-        w-[34%]
+        w-[38%]
         overflow-visible
         select-none
 
-        md:w-[24%]
-        md:max-w-[420px]
+        md:w-[25%]
+        max-w-[34dvh]
 
-        ${
-          right
-            ? "right-0 -scale-x-100"
-            : "left-0"
-        }
+        ${right ? "right-0 -scale-x-100" : "left-0"}
       `}
     >
-      {/* =====================================
-          SOFT WARM LIGHT GRADIENT
-      ===================================== */}
-
       <defs>
-        <linearGradient
-          id={beamId}
-          x1="0%"
-          y1="0%"
-          x2="70%"
-          y2="95%"
-        >
-          <stop
-            offset="0%"
-            stopColor="#ffdfa0"
-            stopOpacity="0.32"
-          />
+        <linearGradient id={beamId} x1="0%" y1="0%" x2="70%" y2="95%">
+          <stop offset="0%" stopColor="#ecd6a8" stopOpacity="0.32" />
 
-          <stop
-            offset="35%"
-            stopColor="#ffe6b0"
-            stopOpacity="0.18"
-          />
+          <stop offset="35%" stopColor="#ecd6a8" stopOpacity="0.18" />
 
-          <stop
-            offset="70%"
-            stopColor="#ffe8b5"
-            stopOpacity="0.07"
-          />
+          <stop offset="70%" stopColor="#ffe8b5" stopOpacity="0.07" />
 
-          <stop
-            offset="100%"
-            stopColor="#fff1cd"
-            stopOpacity="0"
-          />
+          <stop offset="100%" stopColor="#fff1cd" stopOpacity="0" />
         </linearGradient>
       </defs>
-
-      {/* =====================================
-          DESKTOP LIGHT BEAM
-      ===================================== */}
 
       <path
         className="hidden md:block"
@@ -98,10 +55,6 @@ function Lamp({ right = false }) {
         }}
       />
 
-      {/* =====================================
-          MOBILE LIGHT BEAM
-      ===================================== */}
-
       <path
         className="md:hidden"
         d="
@@ -117,10 +70,6 @@ function Lamp({ right = false }) {
         }}
       />
 
-      {/* =====================================
-          MOUNT ATTACHED TO CAROUSEL
-      ===================================== */}
-
       <path
         d="
           M24 0
@@ -133,27 +82,13 @@ function Lamp({ right = false }) {
           H24
           Z
         "
-        fill="#131112"
+        fill="#ac9468"
       />
 
-      {/* =====================================
-          SPOTLIGHT BODY
-      ===================================== */}
-
-      <g
-        transform="translate(48 41) rotate(40)"
-        stroke="#484848"
-        fill="#171717"
-      >
+      <g transform="translate(48 41) rotate(40)" stroke="#bfa473" fill="#211e16">
         {/* CAMERA LIGHT BODY */}
 
-        <rect
-          x="-26"
-          y="-17"
-          width="49"
-          height="34"
-          rx="11"
-        />
+        <rect x="-26" y="-17" width="49" height="34" rx="11" />
 
         {/* FRONT HOUSING */}
 
@@ -189,10 +124,7 @@ function Lamp({ right = false }) {
 
         {/* ADJUSTMENT KNOB */}
 
-        <circle
-          r="6"
-          fill="#303030"
-        />
+        <circle r="6" fill="#746449" />
 
         {/* WARM ILLUMINATED LENS */}
 
@@ -204,18 +136,13 @@ function Lamp({ right = false }) {
           stroke="#a99b80"
           strokeWidth="2.5"
           style={{
-            filter:
-              "drop-shadow(0 0 4px rgba(255,225,160,0.35))",
+            filter: "drop-shadow(0 0 4px rgba(255,225,160,0.35))",
           }}
         />
       </g>
     </svg>
   );
 }
-
-// ============================================
-// MOVING CURVED FILMSTRIP
-// ============================================
 
 export default function FilmStrip() {
   const canvas = useRef(null);
@@ -231,30 +158,15 @@ export default function FilmStrip() {
 
     const ctx = element.getContext("2d");
 
-    // ========================================
-    // CREATE OFFSCREEN FILM REEL
-    // ========================================
-
-    const reel =
-      document.createElement("canvas");
+    const reel = document.createElement("canvas");
 
     const pen = reel.getContext("2d");
 
     if (!ctx || !pen) return;
 
-    // ========================================
-    // EXISTING GALLERY PHOTOGRAPHS
-    // ========================================
-
-    const frames = galleryImages.map(
-      (photo) => ({
-        src: photo.src,
-      })
-    );
-
-    // ========================================
-    // ADD FOUR GENERATED PHOTOGRAPHS
-    // ========================================
+    const frames = galleryImages.map((photo) => ({
+      src: photo.src,
+    }));
 
     for (let q = 0; q < 4; q++) {
       frames.splice(q * 3, 0, {
@@ -263,58 +175,23 @@ export default function FilmStrip() {
       });
     }
 
-    // ========================================
-    // FILM REEL DIMENSIONS
-    // ========================================
-
     reel.width = frames.length * 360;
 
     reel.height = 308;
 
-    // ========================================
-    // BLACK FILM BODY
-    // ========================================
+    pen.fillStyle = getComputedStyle(element).color;
 
-    pen.fillStyle = "#080708";
+    pen.fillRect(0, 0, reel.width, reel.height);
 
-    pen.fillRect(
-      0,
-      0,
-      reel.width,
-      reel.height
-    );
-
-    // ========================================
-    // TRANSPARENT FILM PERFORATIONS
-    // ========================================
-
-    for (
-      let x = 0;
-      x < reel.width;
-      x += 60
-    ) {
+    for (let x = 0; x < reel.width; x += 60) {
       // Upper perforations
 
-      pen.clearRect(
-        x + 10,
-        9,
-        40,
-        21
-      );
+      pen.clearRect(x + 10, 9, 40, 21);
 
       // Lower perforations
 
-      pen.clearRect(
-        x + 10,
-        278,
-        40,
-        21
-      );
+      pen.clearRect(x + 10, 278, 40, 21);
     }
-
-    // ========================================
-    // ANIMATION VARIABLES
-    // ========================================
 
     let raf = 0;
 
@@ -323,10 +200,6 @@ export default function FilmStrip() {
     let visible = false;
 
     let disposed = false;
-
-    // ========================================
-    // DRAW CURVED FILMSTRIP
-    // ========================================
 
     function paint() {
       const width = element.width;
@@ -337,49 +210,25 @@ export default function FilmStrip() {
 
       // Responsive wave height
 
-      const amplitude =
-        element.clientWidth < 768
-          ? 0.12
-          : 0.19;
+      const amplitude = element.clientWidth < 768 ? 0.12 : 0.155;
 
-      const size = height * 0.56;
+      const size = height * 0.64;
 
       const scale = 308 / size;
 
       // IMPORTANT
       // Keep the canvas completely transparent.
 
-      ctx.clearRect(
-        0,
-        0,
-        width,
-        height
-      );
+      ctx.clearRect(0, 0, width, height);
 
       // Draw the film in small vertical slices.
 
-      for (
-        let x = 0;
-        x < width;
-        x += 2
-      ) {
-        const sourceX =
-          (x * scale + position.current) %
-          reel.width;
+      for (let x = 0; x < width; x += 2) {
+        const sourceX = (x * scale + position.current) % reel.width;
 
         // Dynamic wave curve
 
-        const y =
-          height *
-          (
-            0.22 -
-            amplitude *
-              Math.cos(
-                (x / width - 0.16) *
-                  Math.PI *
-                  3
-              )
-          );
+        const y = height * (0.18 - amplitude * Math.cos((x / width - 0.16) * Math.PI * 3));
 
         ctx.drawImage(
           reel,
@@ -388,10 +237,7 @@ export default function FilmStrip() {
 
           0,
 
-          Math.min(
-            2.2 * scale,
-            reel.width - sourceX
-          ),
+          Math.min(2.2 * scale, reel.width - sourceX),
 
           308,
 
@@ -401,14 +247,10 @@ export default function FilmStrip() {
 
           2.2,
 
-          size
+          size,
         );
       }
     }
-
-    // ========================================
-    // LOAD ALL PHOTOGRAPHS
-    // ========================================
 
     frames.forEach(({ src, q }, index) => {
       const image = new Image();
@@ -423,20 +265,11 @@ export default function FilmStrip() {
         // Handle gallery photographs and
         // generated four-image sheet.
 
-        const size =
-          q == null
-            ? Math.min(width, height)
-            : width / 2;
+        const size = q == null ? Math.min(width, height) * 0.72 : width / 2;
 
-        const x =
-          q == null
-            ? (width - size) / 2
-            : (q % 2) * size;
+        const x = q == null ? (width - size) / 2 : (q % 2) * size;
 
-        const y =
-          q == null
-            ? (height - size) / 2
-            : Math.floor(q / 2) * size;
+        const y = q == null ? (height - size) / 2 : Math.floor(q / 2) * size;
 
         // Draw photograph into film frame.
 
@@ -457,7 +290,7 @@ export default function FilmStrip() {
 
           326,
 
-          232
+          232,
         );
 
         paint();
@@ -466,26 +299,13 @@ export default function FilmStrip() {
       image.src = src;
     });
 
-    // ========================================
-    // CONTINUOUS SMOOTH FILM MOVEMENT
-    // ========================================
-
     function tick(time) {
-      if (
-        !visible ||
-        reduced ||
-        disposed
-      ) {
+      if (!visible || reduced || disposed) {
         return;
       }
 
       if (last) {
-        position.current =
-          (
-            position.current +
-            Math.min(50, time - last) *
-              0.11
-          ) % reel.width;
+        position.current = (position.current + Math.min(50, time - last) * 0.11) % reel.width;
       }
 
       last = time;
@@ -495,63 +315,35 @@ export default function FilmStrip() {
       raf = requestAnimationFrame(tick);
     }
 
-    // ========================================
-    // RESPONSIVE CANVAS SIZE
-    // ========================================
-
     const resize = new ResizeObserver(() => {
-      const ratio = Math.min(
-        window.devicePixelRatio || 1,
-        2
-      );
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
 
-      element.width = Math.max(
-        1,
-        Math.round(
-          element.clientWidth * ratio
-        )
-      );
+      element.width = Math.max(1, Math.round(element.clientWidth * ratio));
 
-      element.height = Math.max(
-        1,
-        Math.round(
-          element.clientHeight * ratio
-        )
-      );
+      element.height = Math.max(1, Math.round(element.clientHeight * ratio));
 
       paint();
     });
 
-    // ========================================
-    // ANIMATE ONLY WHEN VISIBLE
-    // ========================================
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
+      cancelAnimationFrame(raf);
 
-        cancelAnimationFrame(raf);
+      last = 0;
 
-        last = 0;
+      if (visible) {
+        paint();
 
-        if (visible) {
-          paint();
-
-          if (!reduced) {
-            raf =
-              requestAnimationFrame(tick);
-          }
+        if (!reduced) {
+          raf = requestAnimationFrame(tick);
         }
       }
-    );
+    });
 
     resize.observe(element);
 
     observer.observe(element);
-
-    // ========================================
-    // CLEANUP
-    // ========================================
 
     return () => {
       disposed = true;
@@ -567,102 +359,30 @@ export default function FilmStrip() {
   return (
     <section
       aria-labelledby="film-strip-heading"
-      className="
-        relative
-        m-0
-        w-full
-        overflow-hidden
-
-        bg-transparent
-
-        pb-5
-        pt-[clamp(88px,9vw,154px)]
-
-        text-center
-        text-foreground
-      "
+      className="relative m-0 w-full overflow-hidden bg-transparent pt-[calc(var(--panel)*.09)] text-center text-foreground"
     >
-      {/* =====================================
-          NO GRAY BACKGROUND
-
-          NO GRADIENT BACKGROUND
-
-          USE WEBSITE'S ORIGINAL BACKGROUND
-      ===================================== */}
-
-      {/* =====================================
-          SMALL LEFT SPOTLIGHT
-      ===================================== */}
-
       <Lamp />
-
-      {/* =====================================
-          SMALL RIGHT SPOTLIGHT
-      ===================================== */}
 
       <Lamp right />
 
-      {/* =====================================
-          SECTION HEADING
-      ===================================== */}
-
-      <div
-        className="
-          absolute
-          inset-x-0
-          top-[8%]
-          z-10
-          flex
-          flex-col
-          items-center
-        "
-      >
+      <div className="absolute inset-x-0 top-[8%] z-10 flex flex-col items-center">
         <h2
           id="film-strip-heading"
-          className="
-            font-heading
-            text-3xl
-            font-normal
-            italic
-            leading-none
-            tracking-[-0.02em]
-            text-[#171717]
-            md:text-5xl
-            lg:text-6xl
-          "
+          className="font-heading text-3xl font-normal italic leading-none tracking-[-0.02em] text-primary md:text-[clamp(2rem,5.4dvh,4rem)]"
         >
           On film
         </h2>
 
         {/* Elegant decorative underline */}
 
-        <div
-          aria-hidden="true"
-          className="
-            mt-4
-            h-px
-            w-14
-            bg-primary/50
-          "
-        />
+        <div aria-hidden="true" className="mt-2 h-px w-14 bg-primary/50" />
       </div>
-
-      {/* =====================================
-          DYNAMIC CURVED FILMSTRIP
-      ===================================== */}
 
       <canvas
         ref={canvas}
         role="img"
         aria-label="A moving filmstrip of wedding and family photographs with four AI-generated samples"
-        className="
-          relative
-          z-[1]
-          block
-          h-[clamp(185px,20vw,360px)]
-          w-full
-          bg-transparent
-        "
+        className="relative z-[1] block h-[calc(var(--panel)*.21)] w-full bg-transparent text-[#b49f79]"
       />
     </section>
   );

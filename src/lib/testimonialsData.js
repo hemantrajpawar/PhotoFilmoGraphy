@@ -1,7 +1,4 @@
-// Client words live here. Add real, approved testimonials and set
-// `isPreview` to false. Until then the page shows an empty state and labels
-// the samples below as preview content.
-
+// Approved testimonials replace all labelled layout previews.
 export const testimonials = [
   {
     id: "preview-1",

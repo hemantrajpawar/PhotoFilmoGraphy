@@ -50,7 +50,7 @@ export default function TiltFrame({ children, className = "", intensity = 7 }) {
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: state.active ? 1 : 0,
-            background: `radial-gradient(65% 65% at ${state.sx}% ${state.sy}%, rgba(247,244,238,0.3), rgba(247,244,238,0) 72%)`,
+            background: `radial-gradient(65% 65% at ${state.sx}% ${state.sy}%, rgba(213,190,147,0.3), rgba(213,190,147,0) 72%)`,
             mixBlendMode: "soft-light",
           }}
         />

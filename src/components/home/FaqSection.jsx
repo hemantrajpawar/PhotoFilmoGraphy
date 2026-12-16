@@ -1,15 +1,10 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Reveal from "@/components/site/Reveal";
 
 const ITEMS = [
   {
     q: "How do we start a booking?",
-    a: "Message us on WhatsApp with your date and venue. We reply with availability and a short list of questions, then prepare a quote around what you actually need.",
+    a: "Send your date and venue on WhatsApp. We’ll check availability and ask about the coverage you need before quoting.",
   },
   {
     q: "Studio or outsource — which do I need?",
@@ -31,23 +26,23 @@ const ITEMS = [
 
 export default function FaqSection() {
   return (
-    <section className="mx-auto max-w-[1600px] px-5 pb-20 md:px-8 md:pb-24 lg:px-12">
-      <div className="grid gap-10 md:grid-cols-12">
+    <section className="scene wrap">
+      <div className="grid gap-5 md:grid-cols-12 md:gap-16">
         <div className="md:col-span-4">
           <p className="eyebrow">04 — Questions</p>
-          <h2 className="mt-4 font-heading text-[clamp(2rem,4vw,3rem)] leading-[1.02] tracking-[-0.02em]">
-            Before you write to us.
+          <h2 className="headline mt-4">
+            Before you <em className="text-primary">write to us.</em>
           </h2>
         </div>
         <div className="md:col-span-8">
           <Reveal>
-            <Accordion type="single" collapsible className="border-t border-border">
+            <Accordion type="single" defaultValue="faq-0" collapsible className="border-t border-border">
               {ITEMS.map((item, index) => (
                 <AccordionItem key={item.q} value={`faq-${index}`} className="border-b border-border">
-                  <AccordionTrigger className="py-5 text-left font-heading text-lg leading-tight hover:no-underline data-[state=open]:text-primary md:text-xl">
+                  <AccordionTrigger className="py-[1.4dvh] md:py-[2dvh] text-left font-heading text-xl leading-tight hover:no-underline data-[state=open]:text-primary md:text-[clamp(1.5rem,3.5dvh,2.25rem)]">
                     {item.q}
                   </AccordionTrigger>
-                  <AccordionContent className="max-w-2xl pb-6 pr-6 text-sm leading-relaxed text-foreground/70">
+                  <AccordionContent className="max-w-2xl pb-6 pr-6 text-sm leading-relaxed text-foreground/80">
                     {item.a}
                   </AccordionContent>
                 </AccordionItem>

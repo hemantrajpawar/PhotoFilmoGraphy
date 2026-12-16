@@ -1,14 +1,6 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { galleryImages } from "@/lib/galleryData";
-
-// ============================================
-// PHOTOGRAPH COLLECTION
-// ============================================
 
 const photographs = [
   {
@@ -72,26 +64,11 @@ const photographs = [
   },
 ];
 
-// ============================================
-// GET EXISTING GALLERY IMAGE
-// ============================================
-
 function getPhotograph(id) {
-  return (
-    galleryImages.find(
-      (image) => image.id === id
-    ) || galleryImages[0]
-  );
+  return galleryImages.find((image) => image.id === id) || galleryImages[0];
 }
 
-// ============================================
-// INDIVIDUAL POLAROID PHOTOGRAPH
-// ============================================
-
-function PolaroidPhoto({
-  photo,
-  visible,
-}) {
+function PolaroidPhoto({ photo, visible }) {
   const image = getPhotograph(photo.id);
 
   if (!image) return null;
@@ -103,11 +80,7 @@ function PolaroidPhoto({
         absolute
         w-[40%]
 
-        ${
-          visible
-            ? "feelora-photo-visible"
-            : ""
-        }
+        ${visible ? "feelora-photo-visible" : ""}
       `}
       style={{
         left: photo.position,
@@ -123,160 +96,47 @@ function PolaroidPhoto({
         "--photo-layer": photo.zIndex,
       }}
     >
-      {/* =====================================
-          FLOATING ANIMATION WRAPPER
-      ===================================== */}
-
       <div className="feelora-photo-float">
-        {/* ===================================
-            PRINTED PHOTOGRAPH
-        =================================== */}
-
-        <figure
-          className="
-            feelora-photo-paper
-            relative
-            overflow-hidden
-            rounded-[2px]
-            bg-[#f7f3eb]
-            p-[6px]
-            pb-3
-            shadow-[0_20px_45px_rgba(0,0,0,0.55)]
-            sm:p-2
-            sm:pb-4
-            md:p-[10px]
-            md:pb-5
-          "
-        >
-          {/* =================================
-              PHOTOGRAPH IMAGE
-          ================================= */}
-
-          <div
-            className="
-              relative
-              aspect-[4/5]
-              overflow-hidden
-              bg-[#d9d3c8]
-            "
-          >
+        <figure className="feelora-photo-paper relative overflow-hidden rounded-[2px] bg-[#f7f3eb] p-[6px] pb-3 shadow-[0_20px_45px_rgba(0,0,0,0.55)] sm:p-2 sm:pb-4 md:p-[10px] md:pb-5">
+          <div className="relative aspect-[4/5] overflow-hidden bg-[#d9d3c8]">
             <img
               src={image.src}
               alt={image.alt || photo.caption}
               loading="lazy"
               draggable="false"
-              className="
-                feelora-developed-image
-                absolute
-                inset-0
-                h-full
-                w-full
-                select-none
-                object-cover
-              "
+              className="feelora-developed-image absolute inset-0 h-full w-full select-none object-cover"
               style={{
-                objectPosition: `${
-                  (image.focalPointX ?? 0.5) * 100
-                }% ${
+                objectPosition: `${(image.focalPointX ?? 0.5) * 100}% ${
                   (image.focalPointY ?? 0.5) * 100
                 }%`,
               }}
             />
 
-            {/* =================================
-                DEVELOPING PAPER EFFECT
-            ================================= */}
-
             <div
               aria-hidden="true"
-              className="
-                feelora-develop-layer
-                pointer-events-none
-                absolute
-                inset-0
-                z-10
-                bg-[#e9e3d6]
-              "
+              className="feelora-develop-layer pointer-events-none absolute inset-0 z-10 bg-[#e9e3d6]"
             />
 
-            {/* =================================
-                SOFT LIGHT REFLECTION
-            ================================= */}
-
             <div
               aria-hidden="true"
-              className="
-                feelora-photo-reflection
-                pointer-events-none
-                absolute
-                inset-0
-                z-20
-              "
+              className="feelora-photo-reflection pointer-events-none absolute inset-0 z-20"
             />
 
-            {/* =================================
-                VINTAGE IMAGE SHADING
-            ================================= */}
-
             <div
               aria-hidden="true"
-              className="
-                pointer-events-none
-                absolute
-                inset-0
-                z-10
-                shadow-[inset_0_0_25px_rgba(0,0,0,0.15)]
-              "
+              className="pointer-events-none absolute inset-0 z-10 shadow-[inset_0_0_25px_rgba(0,0,0,0.15)]"
             />
           </div>
 
-          {/* =================================
-              PRINTED CAPTION
-          ================================= */}
-
-          <figcaption
-            className="
-              mt-3
-              flex
-              items-center
-              justify-center
-              gap-2
-              px-1
-              text-center
-              md:mt-4
-            "
-          >
-            <span
-              className="
-                font-heading
-                text-[clamp(0.85rem,1.4vw,1.45rem)]
-                italic
-                leading-none
-                tracking-[-0.01em]
-                text-[#332b27]
-              "
-            >
+          <figcaption className="mt-3 flex items-center justify-center gap-2 px-1 text-center md:mt-4">
+            <span className="font-heading text-[clamp(0.85rem,1.4vw,1.45rem)] italic leading-none tracking-[-0.01em] text-[#332b27]">
               {photo.caption}
             </span>
           </figcaption>
 
-          {/* =================================
-              PRINT NUMBER
-          ================================= */}
-
           <span
             aria-hidden="true"
-            className="
-              absolute
-              bottom-1
-              right-2
-              hidden
-              font-mono
-              text-[7px]
-              tracking-[0.15em]
-              text-black/30
-              md:block
-            "
+            className="absolute bottom-1 right-2 hidden font-mono text-[7px] tracking-[0.15em] text-black/30 md:block"
           >
             {photo.number}
           </span>
@@ -286,58 +146,21 @@ function PolaroidPhoto({
   );
 }
 
-// ============================================
-// MOVING FILM PERFORATIONS
-// ============================================
-
 function FilmPerforations() {
   return (
     <div
       aria-hidden="true"
-      className="
-        pointer-events-none
-        absolute
-        inset-x-0
-        bottom-0
-        overflow-hidden
-        border-t
-        border-white/[0.06]
-        py-3
-      "
+      className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden border-t border-white/[0.06] py-3"
     >
-      <div
-        className="
-          feelora-film-perforations
-          flex
-          w-max
-        "
-      >
+      <div className="feelora-film-perforations flex w-max">
         {[0, 1].map((group) => (
-          <div
-            key={group}
-            className="
-              flex
-              shrink-0
-              items-center
-            "
-          >
+          <div key={group} className="flex shrink-0 items-center">
             {Array.from({
               length: 100,
             }).map((_, index) => (
               <span
                 key={index}
-                className="
-                  mr-4
-                  block
-                  h-[6px]
-                  w-[12px]
-                  shrink-0
-                  rounded-[1px]
-                  bg-white/[0.13]
-                  md:mr-5
-                  md:h-[7px]
-                  md:w-[15px]
-                "
+                className="mr-4 block h-[6px] w-[12px] shrink-0 rounded-[1px] bg-primary/25 md:mr-5 md:h-[7px] md:w-[15px]"
               />
             ))}
           </div>
@@ -347,28 +170,17 @@ function FilmPerforations() {
   );
 }
 
-// ============================================
-// MAIN CLOSING INVITE SECTION
-// ============================================
-
 export default function ClosingInvite() {
   const sectionRef = useRef(null);
 
-  const [visible, setVisible] =
-    useState(false);
-
-  // ==========================================
-  // SCROLL ANIMATION TRIGGER
-  // ==========================================
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
 
     if (!section) return;
 
-    if (
-      !("IntersectionObserver" in window)
-    ) {
+    if (!("IntersectionObserver" in window)) {
       setVisible(true);
       return;
     }
@@ -383,7 +195,7 @@ export default function ClosingInvite() {
       },
       {
         threshold: 0.2,
-      }
+      },
     );
 
     observer.observe(section);
@@ -398,38 +210,23 @@ export default function ClosingInvite() {
       ref={sectionRef}
       aria-labelledby="closing-invite-heading"
       className={`
-        feelora-closing-section
+        scene feelora-closing-section
         relative
         isolate
         w-full
         overflow-hidden
-        bg-[#101010]
-        text-[#f7f3ec]
+        bg-background
+        text-foreground
 
-        ${
-          visible
-            ? "feelora-section-visible"
-            : ""
-        }
+        ${visible ? "feelora-section-visible" : ""}
       `}
     >
-      {/* =====================================
-          CUSTOM PHOTOGRAPHY ANIMATIONS
-      ===================================== */}
-
       <style>
         {`
-          /* ==================================
-             VIDEO AND PHOTO SECTION
-          ================================== */
 
           .feelora-closing-section {
             position: relative;
           }
-
-          /* ==================================
-             TEXT REVEAL
-          ================================== */
 
           @keyframes feeloraTextReveal {
             0% {
@@ -460,10 +257,6 @@ export default function ClosingInvite() {
             animation-delay:
               var(--text-delay, 0s);
           }
-
-          /* ==================================
-             PHOTOGRAPH ARRIVAL
-          ================================== */
 
           @keyframes feeloraPhotoArrival {
             0% {
@@ -516,10 +309,6 @@ export default function ClosingInvite() {
             animation-delay: var(--photo-delay);
           }
 
-          /* ==================================
-             PHOTOGRAPH DEVELOPMENT
-          ================================== */
-
           @keyframes feeloraImageDevelop {
             0% {
               filter:
@@ -562,10 +351,6 @@ export default function ClosingInvite() {
               calc(var(--photo-delay) + 0.3s);
           }
 
-          /* ==================================
-             DEVELOPING PAPER FADE
-          ================================== */
-
           @keyframes feeloraPaperDevelop {
             0% {
               opacity: 1;
@@ -592,10 +377,6 @@ export default function ClosingInvite() {
               calc(var(--photo-delay) + 0.3s);
           }
 
-          /* ==================================
-             GENTLE FLOATING MOVEMENT
-          ================================== */
-
           @keyframes feeloraPhotoFloat {
             0%, 100% {
               transform: translateY(0);
@@ -617,10 +398,6 @@ export default function ClosingInvite() {
             animation-delay:
               var(--float-delay);
           }
-
-          /* ==================================
-             PHOTOGRAPH HOVER
-          ================================== */
 
           .feelora-photo-paper {
             transition:
@@ -651,18 +428,14 @@ export default function ClosingInvite() {
             }
           }
 
-          /* ==================================
-             LIGHT REFLECTION
-          ================================== */
-
           .feelora-photo-reflection {
             background:
               linear-gradient(
                 115deg,
                 transparent 30%,
-                rgba(255,255,255,0.04) 42%,
-                rgba(255,255,255,0.26) 50%,
-                rgba(255,255,255,0.04) 58%,
+                rgba(246,231,196,0.04) 42%,
+                rgba(246,231,196,0.26) 50%,
+                rgba(246,231,196,0.04) 58%,
                 transparent 70%
               );
 
@@ -690,10 +463,6 @@ export default function ClosingInvite() {
             animation-delay:
               var(--photo-delay);
           }
-
-          /* ==================================
-             CAMERA FLASH
-          ================================== */
 
           @keyframes feeloraCameraFlash {
             0% {
@@ -732,10 +501,6 @@ export default function ClosingInvite() {
               both;
           }
 
-          /* ==================================
-             DECORATIVE LINE REVEAL
-          ================================== */
-
           @keyframes feeloraLineReveal {
             from {
               transform: scaleX(0);
@@ -761,10 +526,6 @@ export default function ClosingInvite() {
               both;
           }
 
-          /* ==================================
-             MOVING FILM PERFORATIONS
-          ================================== */
-
           @keyframes feeloraFilmMovement {
             from {
               transform: translateX(0);
@@ -782,10 +543,6 @@ export default function ClosingInvite() {
               linear
               infinite;
           }
-
-          /* ==================================
-             REDUCED MOTION SUPPORT
-          ================================== */
 
           @media (prefers-reduced-motion: reduce) {
             .feelora-closing-section *,
@@ -819,133 +576,41 @@ export default function ClosingInvite() {
         `}
       </style>
 
-      {/* =====================================
-          SUBTLE WARM BACKGROUND GLOW
-      ===================================== */}
-
       <div
         aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          -z-10
-        "
+        className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background: `
             radial-gradient(
               ellipse at 78% 50%,
-              rgba(139, 95, 57, 0.14),
+              rgba(207, 183, 134, 0.14),
               transparent 48%
             )
           `,
         }}
       />
 
-      {/* =====================================
-          MAIN CONTENT
-      ===================================== */}
-
-      <div
-        className="
-          relative
-          mx-auto
-          grid
-          max-w-[1920px]
-          items-center
-          gap-12
-          px-6
-          pb-24
-          pt-16
-          sm:px-10
-          md:px-14
-          md:pb-28
-          md:pt-20
-          lg:grid-cols-12
-          lg:gap-8
-          lg:px-16
-          lg:pb-24
-          lg:pt-16
-          xl:px-24
-          2xl:px-28
-        "
-      >
-        {/* ===================================
-            LEFT SECTION — TEXT
-        =================================== */}
-
-        <div
-          className="
-            relative
-            z-10
-            flex
-            flex-col
-            items-start
-            lg:col-span-7
-          "
-        >
-          {/* =================================
-              EYEBROW
-          ================================= */}
-
+      <div className="wrap relative grid items-center gap-[4dvh] lg:grid-cols-12 lg:gap-8">
+        <div className="relative z-10 flex flex-col items-start lg:col-span-7">
           <div
-            className="
-              feelora-reveal-text
-              flex
-              items-center
-              gap-3
-            "
+            className="feelora-reveal-text flex items-center gap-3"
             style={{
               "--text-delay": "0.1s",
             }}
           >
-            <span
-              aria-hidden="true"
-              className="
-                h-px
-                w-8
-                bg-[#c99a72]
-                md:w-12
-              "
-            />
+            <span aria-hidden="true" className="h-px w-8 bg-primary md:w-12" />
 
-            <p
-              className="
-                font-mono
-                text-[9px]
-                uppercase
-                tracking-[0.28em]
-                text-[#d2ad8a]
-                md:text-[10px]
-              "
-            >
+            <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-primary md:text-[10px]">
               Tell us what you're planning
             </p>
           </div>
 
-          {/* =================================
-              MAIN HEADING
-          ================================= */}
-
           <h2
             id="closing-invite-heading"
-            className="
-              mt-6
-              max-w-[850px]
-              font-heading
-              text-[clamp(2.6rem,4.6vw,5.5rem)]
-              font-normal
-              leading-[1.04]
-              tracking-[-0.035em]
-              text-[#f6f3ed]
-              md:mt-8
-            "
+            className="mt-6 max-w-[850px] font-heading text-[clamp(2.6rem,4.6vw,5.5rem)] font-normal leading-[1.04] tracking-[-0.035em] text-foreground md:mt-8"
           >
             <span
-              className="
-                feelora-reveal-text
-                block
-              "
+              className="feelora-reveal-text block"
               style={{
                 "--text-delay": "0.25s",
               }}
@@ -954,10 +619,7 @@ export default function ClosingInvite() {
             </span>
 
             <span
-              className="
-                feelora-reveal-text
-                block
-              "
+              className="feelora-reveal-text block"
               style={{
                 "--text-delay": "0.4s",
               }}
@@ -966,145 +628,54 @@ export default function ClosingInvite() {
             </span>
 
             <span
-              className="
-                feelora-reveal-text
-                block
-              "
+              className="feelora-reveal-text block"
               style={{
                 "--text-delay": "0.55s",
               }}
             >
-              will be{" "}
-
-              <span
-                className="
-                  font-heading
-                  italic
-                  text-[#d2ad8a]
-                "
-              >
-                in the room.
-              </span>
+              will be <span className="font-heading italic text-primary">in the room.</span>
             </span>
           </h2>
 
-          {/* =================================
-              SIGNATURE DECORATION
-          ================================= */}
-
-          <div
-            aria-hidden="true"
-            className="
-              mt-8
-              flex
-              items-center
-              gap-3
-              md:mt-10
-            "
-          >
-            <span
-              className="
-                feelora-decorative-line
-                h-px
-                w-20
-                bg-white/25
-                md:w-28
-              "
-            />
+          <div aria-hidden="true" className="mt-5 flex items-center gap-3 md:mt-10">
+            <span className="feelora-decorative-line h-px w-20 bg-white/25 md:w-28" />
 
             <span
-              className="
-                feelora-reveal-text
-                h-[6px]
-                w-[6px]
-                bg-[#d2ad8a]
-              "
+              className="feelora-reveal-text h-[6px] w-[6px] bg-primary"
               style={{
                 "--text-delay": "0.9s",
                 rotate: "45deg",
               }}
             />
 
-            <span
-              className="
-                feelora-decorative-line
-                h-px
-                w-8
-                bg-white/25
-              "
-            />
+            <span className="feelora-decorative-line h-px w-8 bg-white/25" />
           </div>
         </div>
 
-        {/* ===================================
-            RIGHT SECTION — PHOTOGRAPH COLLAGE
-        =================================== */}
-
-        <div
-          className="
-            relative
-            mx-auto
-            w-full
-            max-w-[620px]
-            lg:col-span-5
-          "
-        >
+        <div className="relative mx-auto w-full max-w-[min(50dvh,620px)] pb-12 lg:col-span-5 lg:max-w-[620px] lg:pb-0">
           {/* Ambient light behind photographs */}
 
           <div
             aria-hidden="true"
-            className="
-              pointer-events-none
-              absolute
-              inset-[10%]
-              rounded-full
-              bg-[#c99a72]/10
-              blur-[70px]
-            "
+            className="pointer-events-none absolute inset-[10%] rounded-full bg-primary/10 blur-[70px]"
           />
 
-          {/* =================================
-              POLAROID PHOTO STAGE
-          ================================= */}
-
-          <div
-            className="
-              relative
-              mx-auto
-              aspect-[1.35/1]
-              w-[93%]
-              sm:w-full
-            "
-          >
+          <div className="relative mx-auto aspect-[1.35/1] w-[93%] sm:w-full">
             {/* Camera flash */}
 
             <div
               aria-hidden="true"
-              className="
-                feelora-camera-flash
-                pointer-events-none
-                absolute
-                -inset-[15%]
-                z-30
-              "
+              className="feelora-camera-flash pointer-events-none absolute -inset-[15%] z-30"
             />
 
             {/* Photograph collection */}
 
             {photographs.map((photo) => (
-              <PolaroidPhoto
-                key={photo.id}
-                photo={photo}
-                visible={visible}
-              />
+              <PolaroidPhoto key={photo.id} photo={photo} visible={visible} />
             ))}
           </div>
         </div>
       </div>
-
-      {/* =====================================
-          BOTTOM MOVING FILM DETAIL
-      ===================================== */}
 
       <FilmPerforations />
     </section>
