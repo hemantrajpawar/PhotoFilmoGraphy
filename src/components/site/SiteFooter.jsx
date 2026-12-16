@@ -1,7 +1,11 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import {
+  ArrowUp,
+  ArrowUpRight,
+} from "lucide-react";
 
 import FilmLink from "@/components/site/FilmLink";
 
+import FooterPhotoMotion from "@/components/site/FooterPhotoMotion";
 
 import {
   configuredChannels,
@@ -13,46 +17,67 @@ import {
   studioServices,
 } from "@/lib/servicesData";
 
-const FOOTER_BLACK = "#080808";
 // ============================================
-// TORN PAPER BACKGROUND
+// FOOTER BACKGROUND COLOUR
+// ============================================
+
+const FOOTER_BLACK = "#080808";
+
+// ============================================
+// TORN PAPER EDGE
 // ============================================
 
 function TornPaperEdge() {
   const tornPath = `
-    M0 68
-    L8 64 L15 66 L23 57 L30 59
-    L39 47 L48 44 L55 35 L62 37
-    L69 29 L79 32 L88 26 L96 30
-    L105 31 L113 35 L125 34 L137 38
-    L148 42 L159 40 L168 45 L180 44
-    L191 48 L202 46 L213 51 L221 48
-    L234 54 L244 53 L256 59 L265 56
-    L274 61 L284 60 L297 65 L306 64
-    L319 69 L330 67 L342 70 L355 66
-    L366 68 L378 61 L387 63 L399 57
-    L411 55 L421 48 L432 51 L442 46
-    L455 49 L465 52 L476 51 L489 57
-    L500 55 L514 62 L525 61 L537 67
-    L547 66 L560 73 L570 70 L582 75
-    L595 77 L607 73 L620 76 L632 69
-    L643 68 L654 62 L664 64 L677 58
-    L690 54 L700 48 L710 52 L723 44
-    L735 42 L748 37 L760 39 L771 35
-    L782 39 L794 38 L806 44 L817 41
-    L829 48 L840 46 L853 53 L864 51
-    L876 57 L887 55 L899 61 L910 59
-    L922 63 L934 60 L947 62 L959 56
-    L971 57 L982 51 L995 48 L1006 42
-    L1019 45 L1032 36 L1043 38 L1054 31
-    L1066 29 L1078 23 L1090 27 L1101 24
-    L1114 29 L1127 27 L1139 33 L1151 31
-    L1163 37 L1176 36 L1189 42 L1201 40
-    L1214 46 L1226 44 L1239 51 L1251 49
-    L1263 55 L1276 54 L1288 60 L1300 58
-    L1313 65 L1326 63 L1338 70 L1351 68
-    L1364 73 L1376 71 L1388 78 L1400 75
-    L1413 81 L1427 79 L1440 85
+    M0 72
+    L8 67 L15 69 L22 61
+    L29 58 L35 49 L42 47
+    L48 40 L55 39 L63 32
+    L70 35 L78 29 L87 34
+    L95 31 L104 36 L115 37
+    L124 42 L132 39 L143 45
+    L153 48 L162 44 L172 49
+    L181 47 L190 52 L202 55
+    L211 52 L220 57 L230 54
+    L240 59 L248 57 L258 62
+    L267 59 L278 65 L286 62
+    L297 67 L307 64 L315 69
+    L326 68 L336 73 L348 70
+    L359 72 L368 69 L378 72
+    L389 66 L398 68 L410 62
+    L419 60 L430 54 L439 57
+    L449 51 L460 55 L470 52
+    L480 57 L490 56 L500 61
+    L512 59 L522 64 L533 62
+    L542 69 L553 66 L562 71
+    L574 74 L583 71 L594 78
+    L603 75 L615 80 L626 82
+    L636 79 L647 84 L658 80
+    L669 76 L680 78 L689 72
+    L701 70 L710 64 L720 66
+    L730 60 L740 62 L750 57
+    L761 53 L770 55 L781 49
+    L791 46 L802 49 L813 43
+    L824 39 L835 42 L846 38
+    L857 43 L866 40 L878 46
+    L889 44 L900 49 L910 46
+    L921 52 L932 49 L942 55
+    L953 53 L964 59 L974 56
+    L985 62 L997 60 L1008 64
+    L1018 61 L1028 66 L1039 64
+    L1050 68 L1060 64 L1072 66
+    L1083 61 L1094 62 L1105 56
+    L1116 53 L1127 48 L1138 51
+    L1148 45 L1158 42 L1168 44
+    L1180 38 L1190 35 L1200 31
+    L1210 34 L1220 29 L1230 33
+    L1240 32 L1250 37 L1260 35
+    L1270 42 L1280 40 L1291 45
+    L1301 43 L1312 49 L1322 47
+    L1333 53 L1344 51 L1355 58
+    L1365 55 L1376 62 L1388 59
+    L1398 67 L1408 65 L1418 73
+    L1428 70 L1440 78
     L1440 120
     L0 120
     Z
@@ -84,7 +109,8 @@ function TornPaperEdge() {
         "
       >
         <defs>
-          {/* Paper shadow */}
+          {/* PAPER SHADOW */}
+
           <filter
             id="footerPaperShadow"
             x="-10%"
@@ -101,7 +127,8 @@ function TornPaperEdge() {
             />
           </filter>
 
-          {/* Natural paper texture */}
+          {/* NATURAL PAPER TEXTURE */}
+
           <filter
             id="footerPaperTexture"
             x="-5%"
@@ -127,7 +154,8 @@ function TornPaperEdge() {
           </filter>
         </defs>
 
-        {/* Grey paper backing */}
+        {/* GREY PAPER BACKING */}
+
         <path
           d={tornPath}
           fill="#d1d1d1"
@@ -135,7 +163,8 @@ function TornPaperEdge() {
           filter="url(#footerPaperShadow)"
         />
 
-        {/* White torn paper layer */}
+        {/* WHITE TORN PAPER */}
+
         <path
           d={tornPath}
           fill="#ffffff"
@@ -143,28 +172,96 @@ function TornPaperEdge() {
           filter="url(#footerPaperTexture)"
         />
 
-        {/* Main black paper layer */}
-        {/* Main black torn-paper layer */}
-<path
-  d={tornPath}
-  fill={FOOTER_BLACK}
-/>
+        {/* BLACK TORN PAPER */}
 
-{/* Seamless connection to footer */}
-<rect
-  x="0"
-  y="95"
-  width="1440"
-  height="25"
-  fill={FOOTER_BLACK}
-/>
+        <path
+          d={tornPath}
+          fill={FOOTER_BLACK}
+        />
+
+        {/* SEAMLESS FOOTER CONNECTION */}
+
+        <rect
+          x="0"
+          y="95"
+          width="1440"
+          height="25"
+          fill={FOOTER_BLACK}
+        />
       </svg>
     </div>
   );
 }
 
 // ============================================
-// FOOTER NAVIGATION LINKS
+// CINEMATIC FOOTER ILLUSTRATION
+// ============================================
+
+function CinemaIllustration() {
+  return (
+    <div
+      aria-hidden="true"
+      className="
+        relative
+        mt-8
+        flex
+        w-full
+        items-end
+        justify-start
+        md:mt-10
+        lg:mt-12
+      "
+    >
+      {/* =====================================
+          FILM REEL AND CLAPPERBOARD
+      ===================================== */}
+
+      <img
+        src="/images/footer-cinema.png"
+        alt=""
+        width={1536}
+        height={1024}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="
+          block
+          h-auto
+          w-full
+          max-w-[165px]
+          select-none
+          object-contain
+          object-left-bottom
+
+          opacity-75
+          invert
+          mix-blend-screen
+
+          transition-all
+          duration-700
+          ease-out
+
+          hover:opacity-100
+
+          motion-safe:hover:-translate-y-2
+          motion-safe:hover:rotate-[-4deg]
+          motion-safe:hover:scale-105
+
+          motion-reduce:transition-none
+
+          sm:max-w-[180px]
+          md:max-w-[200px]
+          lg:max-w-[230px]
+          xl:max-w-[250px]
+          2xl:max-w-[280px]
+        "
+      />
+    </div>
+  );
+}
+
+// ============================================
+// EXPLORE NAVIGATION LINKS
 // ============================================
 
 const exploreLinks = [
@@ -195,49 +292,61 @@ const exploreLinks = [
 ];
 
 // ============================================
-// SHARED FOOTER LINK STYLE
+// COMMON FOOTER STYLING
 // ============================================
 
 const footerLinkStyle = `
   group
+  relative
   inline-flex
   items-center
   gap-2
-  text-[15px]
+  text-[14px]
+  font-normal
   leading-relaxed
-  text-white/70
+  text-white/75
   transition-all
   duration-300
-  hover:translate-x-1
   hover:text-white
+  hover:translate-x-1
+  motion-reduce:transition-none
+  motion-reduce:hover:translate-x-0
+  md:text-[15px]
+  xl:text-[16px]
 `;
-
-// ============================================
-// SHARED FOOTER HEADING STYLE
-// ============================================
 
 const footerHeadingStyle = `
   mb-6
   font-mono
-  text-[11px]
+  text-[10px]
+  font-medium
   uppercase
   tracking-[0.25em]
   text-white
+  md:mb-8
+  md:text-[11px]
 `;
 
 // ============================================
-// MAIN FOOTER
+// MAIN SITE FOOTER
 // ============================================
 
 export default function SiteFooter() {
   const channels = configuredChannels();
 
-  // Keep wedding events separate
+  // ==========================================
+  // REMOVE WEDDING FROM GENERAL SERVICES
+  // ==========================================
+
   const remainingServices = studioServices.filter(
-    (service) => service.id !== "wedding-events"
+    (service) =>
+      service.id !== "wedding-events"
   );
 
-  // Scroll to top
+  // ==========================================
+  // SCROLL TO TOP
+  // ==========================================
+
   const scrollToTop = () => {
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -251,53 +360,90 @@ export default function SiteFooter() {
 
   return (
     <footer
-  className="
-    relative
-    w-full
-    overflow-hidden
-    bg-transparent
-  "
->
-  {/* Torn paper edge */}
-  <TornPaperEdge />
+      className="
+        relative
+        isolate
+        w-full
+        overflow-hidden
+        bg-[#f7f4ef]
+      "
+    >
+      {/* =====================================
+          SCROLLING PHOTOGRAPHY STRIP
+      ===================================== */}
 
-  {/* Matching black footer */}
-  <div
-    className="
-      relative
-      -mt-px
-      text-white
-    "
-    style={{
-      backgroundColor: FOOTER_BLACK,
-    }}
-  >
+      <FooterPhotoMotion />
+
+      {/* =====================================
+          PHOTOGRAPHY STRIP VISIBLE SPACE
+      ===================================== */}
+
+      <div
+        aria-hidden="true"
+        className="
+          relative
+          h-[72px]
+          w-full
+          md:h-[95px]
+          lg:h-[120px]
+        "
+      />
+
+      {/* =====================================
+          TORN PAPER EDGE
+      ===================================== */}
+
+      <div className="relative z-10">
+        <TornPaperEdge />
+      </div>
+
+      {/* =====================================
+          BLACK FOOTER BACKGROUND
+      ===================================== */}
+
+      <div
+        className="
+          relative
+          z-10
+          -mt-px
+          text-white
+        "
+        style={{
+          backgroundColor: FOOTER_BLACK,
+        }}
+      >
         <div
           className="
             mx-auto
-            max-w-[1600px]
+            max-w-[1920px]
             px-6
             pb-8
-            pt-10
-            md:px-10
-            md:pt-14
+            pt-12
+            sm:px-10
+            md:px-12
+            md:pb-10
+            md:pt-16
             lg:px-16
-            lg:pt-16
+            xl:px-24
+            2xl:px-28
           "
         >
           {/* ===================================
-              MAIN FOOTER CONTENT
+              MAIN FOOTER GRID
           =================================== */}
 
           <div
             className="
               grid
               grid-cols-2
-              gap-x-8
+              items-start
+              gap-x-6
               gap-y-12
               md:grid-cols-12
-              md:gap-8
-              lg:gap-12
+              md:gap-x-6
+              md:gap-y-14
+              lg:gap-x-10
+              xl:gap-x-12
             "
           >
             {/* =================================
@@ -307,40 +453,46 @@ export default function SiteFooter() {
             <div
               className="
                 col-span-2
+                min-w-0
                 md:col-span-5
               "
             >
+              {/* COMPANY NAME */}
+
               <FilmLink
                 to="/"
-                aria-label="Feelora Films and Photography — Home"
+                aria-label="Feelora Films and Photography home"
                 className="
+                  group
                   inline-flex
                   flex-col
                   items-start
                 "
               >
-                {/* Company name */}
                 <span
                   className="
                     font-heading
-                    text-[clamp(3.5rem,6vw,6rem)]
-                    leading-none
-                    tracking-[-0.035em]
+                    text-[clamp(4rem,7vw,8rem)]
+                    font-normal
+                    leading-[0.95]
+                    tracking-[-0.045em]
                     text-white
+                    transition-opacity
+                    duration-500
+                    group-hover:opacity-80
                   "
                 >
                   Feelora
                 </span>
 
-                {/* Company subtitle */}
                 <span
                   className="
-                    mt-3
+                    mt-5
                     font-mono
                     text-[9px]
                     uppercase
-                    tracking-[0.35em]
-                    text-white/60
+                    tracking-[0.32em]
+                    text-white/70
                     md:text-[10px]
                   "
                 >
@@ -348,58 +500,54 @@ export default function SiteFooter() {
                 </span>
               </FilmLink>
 
-              {/* Studio description */}
+              {/* STUDIO DESCRIPTION */}
+
               <p
                 className="
-                  mt-7
-                  max-w-sm
-                  text-[15px]
-                  leading-[1.9]
+                  mt-8
+                  max-w-[390px]
+                  text-[14px]
+                  font-normal
+                  leading-[1.85]
                   text-white/65
+                  md:text-[15px]
+                  xl:text-[16px]
                 "
               >
                 {siteConfig.studio.description}
               </p>
 
-              {/* Enquiry button */}
+              {/* ENQUIRY BUTTON */}
+
               <FilmLink
                 to="whatsapp"
-                search={{ intent: "quote" }}
+                search={{
+                  intent: "quote",
+                }}
                 className="
                   group
                   mt-8
                   inline-flex
                   items-center
-                  gap-5
-                  rounded-full
+                  justify-center
+                  gap-4
                   border
                   border-white/40
-                  px-6
-                  py-3.5
+                  px-7
+                  py-4
                   font-mono
                   text-[10px]
                   uppercase
-                  tracking-[0.2em]
+                  tracking-[0.22em]
                   text-white
                   transition-all
-                  duration-300
+                  duration-500
                   hover:border-white
                   hover:bg-white
                   hover:text-black
                 "
               >
                 Enquire Now
-
-                <ArrowUpRight
-                  size={16}
-                  aria-hidden="true"
-                  className="
-                    transition-transform
-                    duration-300
-                    group-hover:-translate-y-0.5
-                    group-hover:translate-x-0.5
-                  "
-                />
               </FilmLink>
             </div>
 
@@ -410,6 +558,7 @@ export default function SiteFooter() {
             <div
               className="
                 col-span-1
+                min-w-0
                 md:col-span-2
               "
             >
@@ -438,6 +587,7 @@ export default function SiteFooter() {
             <div
               className="
                 col-span-1
+                min-w-0
                 md:col-span-3
               "
             >
@@ -446,26 +596,29 @@ export default function SiteFooter() {
               </h3>
 
               <ul className="space-y-4">
-                {remainingServices.map((service) => (
-                  <li key={service.id}>
-                    <FilmLink
-                      to="/services"
-                      hash={service.id}
-                      className={footerLinkStyle}
-                    >
-                      {service.label}
-                    </FilmLink>
-                  </li>
-                ))}
+                {remainingServices.map(
+                  (service) => (
+                    <li key={service.id}>
+                      <FilmLink
+                        to="/services"
+                        hash={service.id}
+                        className={footerLinkStyle}
+                      >
+                        {service.label}
+                      </FilmLink>
+                    </li>
+                  )
+                )}
 
-                {/* Outsource service */}
+                {/* PHOTOGRAPHY AND FILM SUPPORT */}
+
                 <li>
                   <FilmLink
                     to="/services"
                     hash={outsourceService.id}
                     className={footerLinkStyle}
                   >
-                    Photography & Film Support
+                    {outsourceService.label}
                   </FilmLink>
                 </li>
               </ul>
@@ -487,40 +640,45 @@ export default function SiteFooter() {
               </h3>
 
               <ul className="space-y-4">
+                {/* CONFIGURED CONTACT CHANNELS */}
+
                 {channels.map((channel) => (
                   <li key={channel.key}>
                     <a
                       href={channel.href}
                       target={
-                        channel.href.startsWith("http")
+                        channel.href.startsWith(
+                          "http"
+                        )
                           ? "_blank"
                           : undefined
                       }
                       rel="noopener noreferrer"
-                      className={`
-                        ${footerLinkStyle}
-                        max-w-full
-                        [overflow-wrap:anywhere]
-                      `}
+                      className={footerLinkStyle}
                     >
                       <span>
                         {channel.label}
                       </span>
 
                       <ArrowUpRight
-                        size={13}
                         aria-hidden="true"
+                        size={14}
+                        strokeWidth={1.5}
                         className="
                           shrink-0
-                          opacity-50
+                          opacity-40
                           transition-all
                           duration-300
+                          group-hover:-translate-y-0.5
+                          group-hover:translate-x-0.5
                           group-hover:opacity-100
                         "
                       />
                     </a>
                   </li>
                 ))}
+
+                {/* GET IN TOUCH */}
 
                 <li>
                   <FilmLink
@@ -531,58 +689,127 @@ export default function SiteFooter() {
                   </FilmLink>
                 </li>
 
+                {/* BOOK A DATE */}
+
                 <li>
                   <FilmLink
                     to="whatsapp"
-                    search={{ intent: "booking" }}
+                    search={{
+                      intent: "booking",
+                    }}
                     className={footerLinkStyle}
                   >
                     Book a Date
                   </FilmLink>
                 </li>
               </ul>
+
+              {/* =================================
+                  NEW CINEMATIC ILLUSTRATION
+                  BOTTOM RIGHT FREE SPACE
+              ================================= */}
+
+              <CinemaIllustration />
             </div>
           </div>
 
-          
-
           {/* ===================================
-              COPYRIGHT SECTION
+              FOOTER COPYRIGHT SECTION
           =================================== */}
 
           <div
             className="
-              mt-10
+              mt-12
               flex
               flex-col
-              gap-4
+              gap-6
               border-t
-              border-white/10
-              pt-6
+              border-white/15
+              pt-7
               text-[12px]
               text-white/55
+              md:mt-16
               md:flex-row
               md:items-center
               md:justify-between
             "
           >
-            <p>
+            {/* COPYRIGHT */}
+
+            <p className="leading-relaxed">
               © {new Date().getFullYear()}{" "}
               Feelora Films and Photography.
               All rights reserved.
             </p>
 
+            {/* TRAVEL INFORMATION */}
+
             <p
               className="
                 font-mono
-                text-[10px]
+                text-[9px]
                 uppercase
+                leading-relaxed
                 tracking-[0.18em]
                 text-white/50
+                md:text-[10px]
               "
             >
               {siteConfig.studio.travel}
             </p>
+
+            {/* BACK TO TOP BUTTON */}
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="
+                group
+                inline-flex
+                w-fit
+                items-center
+                gap-3
+                pr-14
+                font-mono
+                text-[9px]
+                uppercase
+                tracking-[0.18em]
+                text-white/60
+                transition-colors
+                duration-300
+                hover:text-white
+                md:text-[10px]
+              "
+            >
+              Back to Top
+
+              <span
+                className="
+                  flex
+                  h-9
+                  w-9
+                  shrink-0
+                  items-center
+                  justify-center
+                  rounded-full
+                  border
+                  border-white/25
+                  transition-all
+                  duration-300
+                  group-hover:-translate-y-1
+                  group-hover:border-white
+                  group-hover:bg-white
+                  group-hover:text-black
+                "
+              >
+                <ArrowUp
+                  size={16}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+              </span>
+            </button>
           </div>
         </div>
       </div>

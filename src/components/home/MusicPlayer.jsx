@@ -5,230 +5,118 @@ import {
 } from "react";
 
 import {
+  ArrowLeft,
+  ArrowRight,
   Play,
-  Pause,
-  SkipBack,
-  SkipForward,
-  Music2,
-  ArrowUpRight,
+  RotateCcw,
 } from "lucide-react";
 
 import { galleryImages } from "@/lib/galleryData";
-import FilmLink from "@/components/site/FilmLink";
 
 // ============================================
-// ORIGINAL MUSIC COLLECTION
+// VIDEO COLLECTION
 // ============================================
 
-const songs = [
-  [
-    "Pehli Kiran",
-    "sea-golden-hour",
-    "#aa5423",
-    147,
-    82,
-    [0, 2, 4, 7, 9, 12, 14, 16],
-    "0124 32 1235 4210",
-  ],
-  [
-    "Mehfil",
-    "bride-mirror",
-    "#872338",
-    131,
-    104,
-    [0, 2, 3, 5, 7, 9, 10, 12],
-    "02452432 1247520",
-  ],
-  [
-    "Neel",
-    "rooftop-dusk",
-    "#364978",
-    165,
-    72,
-    [0, 2, 4, 6, 7, 9, 11, 12],
-    "4567 654 324 210",
-  ],
-  [
-    "Genda",
-    "shower-decor",
-    "#93600d",
-    155,
-    112,
-    [0, 2, 4, 5, 7, 9, 10, 12],
-    "04245421 2457642",
-  ],
-  [
-    "Saanjh",
-    "saree-doorway",
-    "#36645e",
-    139,
-    88,
-    [0, 3, 5, 7, 10, 12, 15, 17],
-    "0321 235 643 210",
-  ],
+const videos = [
+  {
+    id: 1,
+    title: "Pehli Kiran",
+    poster: "sea-golden-hour",
+    video: "/videos/pehli-kiran.mp4",
+
+    eyebrow: "The beginning",
+
+    description:
+      "Before the celebrations begin, there are quiet moments that belong only to two people. A gentle smile, a familiar glance, and the warmth of a new beginning.",
+
+    quote: "Some stories begin in silence.",
+  },
+
+  {
+    id: 2,
+    title: "Mehfil",
+    poster: "bride-mirror",
+    video: "/videos/mehfil.mp4",
+
+    eyebrow: "The celebration",
+
+    description:
+      "The laughter behind closed doors, the anticipation in her eyes, and the people who make the day unforgettable. A celebration of everything that brought them here.",
+
+    quote: "Happiness lives in the little things.",
+  },
+
+  {
+    id: 3,
+    title: "Neel",
+    poster: "rooftop-dusk",
+    video: "/videos/neel.mp4",
+
+    eyebrow: "The togetherness",
+
+    description:
+      "As the daylight fades and the city begins to glow, two people find a moment away from the crowd. A little time to take it all in, together.",
+
+    quote: "And suddenly, the world stood still.",
+  },
+
+  {
+    id: 4,
+    title: "Genda",
+    poster: "shower-decor",
+    video: "/videos/genda.mp4",
+
+    eyebrow: "The little joys",
+
+    description:
+      "Surrounded by flowers, familiar faces and heartfelt wishes, a family prepares to welcome its newest little member into a world already filled with love.",
+
+    quote: "Love grows in the smallest moments.",
+  },
+
+  {
+    id: 5,
+    title: "Saanjh",
+    poster: "saree-doorway",
+    video: "/videos/saanjh.mp4",
+
+    eyebrow: "The memories",
+
+    description:
+      "An evening filled with tradition, tenderness and the people who matter most. These are the moments we return to, long after the celebrations have ended.",
+
+    quote: "Some evenings stay with us forever.",
+  },
 ];
-
 // ============================================
-// FORMAT MUSIC DURATION
+// GET EXISTING GALLERY POSTERS
 // ============================================
 
-const time = (s) => {
-  const seconds = Math.max(0, Math.floor(s));
-
+function getPoster(id) {
   return (
-    Math.floor(seconds / 60) +
-    ":" +
-    String(seconds % 60).padStart(2, "0")
+    galleryImages.find(
+      (image) => image.id === id
+    )?.src || "/images/unavailable.svg"
   );
-};
-
-// ============================================
-// ORIGINAL INSTRUMENTAL MUSIC ENGINE
-// ============================================
-
-function compose(
-  ctx,
-  [, , , root, bpm, scale, melody]
-) {
-  const rate = 24000;
-
-  const beat = 60 / bpm;
-
-  const buffer = ctx.createBuffer(
-    1,
-    Math.ceil(100 * beat * rate),
-    rate
-  );
-
-  const data = buffer.getChannelData(0);
-
-  // ==========================================
-  // SITAR AND TABLA INSPIRED SOUND
-  // ==========================================
-
-  function note(start, hz, gain, drum = false) {
-    const offset = Math.floor(start * rate);
-
-    const length = Math.min(
-      data.length - offset,
-      drum ? 10000 : 50000
-    );
-
-    for (let n = 0; n < length; n++) {
-      const t = n / rate;
-
-      const p = 2 * Math.PI * hz * t;
-
-      const wave = drum
-        ? Math.sin(
-            p + 3 * (1 - Math.exp(-35 * t))
-          ) +
-          0.45 *
-            Math.sin(2.03 * p) *
-            Math.exp(-16 * t)
-        : Math.sin(
-            p +
-              0.9 *
-                Math.exp(-4 * t) *
-                Math.sin(3 * p)
-          ) +
-          0.35 * Math.sin(2.004 * p) +
-          0.18 *
-            Math.sin(5 * p) *
-            Math.exp(-5 * t);
-
-      data[offset + n] +=
-        gain *
-        wave *
-        Math.min(1, t * 300) *
-        Math.exp(-t * (drum ? 10 : 2.6));
-    }
-  }
-
-  // ==========================================
-  // GENERATE MUSIC COMPOSITION
-  // ==========================================
-
-  for (let b = 0; b < 96; b++) {
-    // Background drone
-    note(
-      b * beat,
-      root * [1, 1.5, 2, 1][b % 4],
-      0.085
-    );
-
-    // Tabla-inspired rhythm
-    if (b >= 8 && b < 88) {
-      note(
-        b * beat,
-        b % 4 === 0 ? 100 : root * 2,
-        0.17,
-        true
-      );
-
-      if (b % 2) {
-        note(
-          (b + 0.5) * beat,
-          b % 4 === 1 ? 115 : root * 2,
-          0.12,
-          true
-        );
-      }
-    }
-
-    // Lead melody
-    for (let j = 0; j < 2; j++) {
-      const k = (2 * b + j) % 16;
-
-      const bar = Math.floor(b / 8);
-
-      const d =
-        melody[
-          bar % 3 === 1 ? 15 - k : k
-        ];
-
-      if (
-        !d ||
-        d === " " ||
-        (bar === 0 && j)
-      ) {
-        continue;
-      }
-
-      const degree =
-        bar % 3 === 2 && k < 8
-          ? Math.min(7, +d + 1)
-          : +d;
-
-      const hz =
-        root *
-        2 *
-        2 ** (scale[degree] / 12);
-
-      const at = (b + j * 0.5) * beat;
-
-      note(at, hz, j ? 0.13 : 0.19);
-
-      // Soft musical echo
-      note(at + 0.75 * beat, hz, 0.035);
-    }
-  }
-
-  // Closing note
-  note(96 * beat, root * 2, 0.2);
-
-  return buffer;
 }
 
 // ============================================
-// PHOTOGRAPHY DECORATIVE STICKERS
+// FORMAT NUMBERS
+// ============================================
+
+function formatNumber(number) {
+  return String(number).padStart(2, "0");
+}
+
+// ============================================
+// PHOTOGRAPHY STICKERS
 // ============================================
 
 // ============================================
 // PHOTOGRAPHY DECORATIVE STICKERS
 // ============================================
 
-function MusicStickers() {
+function VideoStickers() {
   return (
     <div
       aria-hidden="true"
@@ -236,13 +124,13 @@ function MusicStickers() {
         pointer-events-none
         absolute
         inset-0
-        z-[2]
+        z-0
         overflow-hidden
         select-none
       "
     >
       {/* =====================================
-          TOP LEFT — ROTATED PHOTOGRAPHER
+          TOP LEFT — EXISTING PHOTOGRAPHER
       ===================================== */}
 
       <div
@@ -250,15 +138,15 @@ function MusicStickers() {
           absolute
           left-0
           top-0
-          hidden
           aspect-[720/974]
+          w-[60px]
           rotate-180
-          lg:block
-          lg:w-[110px]
-          xl:w-[155px]
-          2xl:w-[210px]
-          min-[1750px]:w-[270px]
-          min-[2000px]:w-[320px]
+          sm:w-[90px]
+          md:w-[115px]
+          lg:w-[145px]
+          xl:w-[180px]
+          2xl:w-[225px]
+          min-[1800px]:w-[260px]
         "
         style={{
           backgroundImage:
@@ -273,7 +161,7 @@ function MusicStickers() {
       />
 
       {/* =====================================
-          BOTTOM RIGHT — STUDIO LIGHT
+          BOTTOM RIGHT — PHOTOGRAPHY SETUP
       ===================================== */}
 
       <div
@@ -281,213 +169,689 @@ function MusicStickers() {
           absolute
           bottom-0
           right-0
-          hidden
-          aspect-[3/4]
-          lg:block
-          lg:w-[125px]
-          xl:w-[175px]
-          2xl:w-[235px]
-          min-[1750px]:w-[320px]
-          min-[2000px]:w-[370px]
+          flex
+          items-end
+          justify-end
+          gap-0
         "
-        style={{
-          backgroundImage:
-            "url('/images/music-stickers.png')",
+      >
+        {/* ===================================
+            KNEELING CAMERAMAN
+            FACING TOWARDS LEFT
+        =================================== */}
 
-          backgroundSize: "200% auto",
+        <div
+          className="
+            relative
+            z-10
+            hidden
+            shrink-0
+            self-end
 
-          backgroundPosition: "right top",
+            sm:block
+            sm:w-[62px]
 
-          backgroundRepeat: "no-repeat",
+            md:w-[85px]
 
-          transform: "translateY(1.5%)",
-        }}
-      />
+            lg:w-[105px]
+
+            xl:w-[135px]
+
+            2xl:w-[165px]
+
+            min-[1800px]:w-[195px]
+
+            min-[2000px]:w-[220px]
+          "
+          style={{
+            marginRight: "-3%",
+          }}
+        >
+          <img
+            src="/images/cameraman.png"
+            alt=""
+            draggable="false"
+            loading="lazy"
+            className="
+              block
+              h-auto
+              w-full
+              select-none
+              object-contain
+              object-bottom
+              mix-blend-multiply
+            "
+            style={{
+              filter: "brightness(0)",
+              transformOrigin: "bottom center",
+            }}
+          />
+        </div>
+
+        {/* ===================================
+            STUDIO LIGHT
+        =================================== */}
+
+        <div
+          className="
+            relative
+            z-0
+            aspect-[3/4]
+            shrink-0
+
+            w-[65px]
+
+            sm:w-[100px]
+
+            md:w-[135px]
+
+            lg:w-[165px]
+
+            xl:w-[205px]
+
+            2xl:w-[250px]
+
+            min-[1800px]:w-[290px]
+
+            min-[2000px]:w-[330px]
+          "
+          style={{
+            backgroundImage:
+              "url('/images/music-stickers.png')",
+
+            backgroundSize: "200% auto",
+
+            backgroundPosition: "right top",
+
+            backgroundRepeat: "no-repeat",
+
+            transform: "translateY(1.5%)",
+          }}
+        />
+      </div>
     </div>
   );
 }
 
 // ============================================
-// MAIN MUSIC PLAYER
+// ACTIVE VIDEO PLAYER
+// ============================================
+
+function ActiveVideo({ item }) {
+  const videoRef = useRef(null);
+
+  const [started, setStarted] = useState(false);
+
+  const [loading, setLoading] = useState(false);
+
+  const [failed, setFailed] = useState(false);
+
+  const poster = getPoster(item.poster);
+
+  // ==========================================
+  // CLEAN UP VIDEO WHEN CARD CHANGES
+  // ==========================================
+
+  useEffect(() => {
+    if (!started) return;
+
+    const video = videoRef.current;
+
+    return () => {
+      if (video) {
+        video.pause();
+      }
+    };
+  }, [started]);
+
+  // ==========================================
+  // PLAY VIDEO
+  // ==========================================
+
+  const handlePlay = () => {
+    setFailed(false);
+    setLoading(true);
+    setStarted(true);
+  };
+
+  // ==========================================
+  // VIDEO ERROR
+  // ==========================================
+
+  const handleError = () => {
+    setLoading(false);
+    setStarted(false);
+    setFailed(true);
+  };
+
+  return (
+    <>
+      {/* =====================================
+          POSTER IMAGE
+      ===================================== */}
+
+      <img
+        src={poster}
+        alt={item.title}
+        draggable="false"
+        className="
+          absolute
+          inset-0
+          h-full
+          w-full
+          select-none
+          object-cover
+          object-center
+        "
+      />
+
+      {/* =====================================
+          CINEMATIC OVERLAY
+      ===================================== */}
+
+      {!started && (
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            bg-gradient-to-t
+            from-black/35
+            via-black/5
+            to-black/15
+          "
+        />
+      )}
+
+      {/* =====================================
+          PLAY BUTTON
+      ===================================== */}
+
+      {!started && !failed && (
+        <button
+          type="button"
+          onClick={handlePlay}
+          aria-label={`Play ${item.title}`}
+          className="
+            group
+            absolute
+            inset-0
+            z-10
+            flex
+            cursor-pointer
+            items-center
+            justify-center
+            outline-none
+            focus-visible:ring-2
+            focus-visible:ring-inset
+            focus-visible:ring-white
+          "
+        >
+          {/* Outer animated ring */}
+
+          <span
+            aria-hidden="true"
+            className="
+              absolute
+              h-16
+              w-16
+              rounded-full
+              border
+              border-white/30
+              transition-all
+              duration-500
+              group-hover:scale-110
+              group-hover:border-white/60
+              md:h-24
+              md:w-24
+              lg:h-28
+              lg:w-28
+            "
+          />
+
+          {/* Main play button */}
+
+          <span
+            className="
+              relative
+              flex
+              h-12
+              w-12
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-white/70
+              bg-white/20
+              text-white
+              shadow-lg
+              backdrop-blur-md
+              transition-all
+              duration-500
+              group-hover:scale-105
+              group-hover:bg-white
+              group-hover:text-black
+              md:h-[72px]
+              md:w-[72px]
+              lg:h-[84px]
+              lg:w-[84px]
+            "
+          >
+            <Play
+              aria-hidden="true"
+              strokeWidth={1.5}
+              className="
+                ml-1
+                h-5
+                w-5
+                fill-current
+                md:h-7
+                md:w-7
+                lg:h-8
+                lg:w-8
+              "
+            />
+          </span>
+        </button>
+      )}
+
+      {/* =====================================
+          VIDEO ELEMENT
+      ===================================== */}
+
+      {started && (
+        <video
+          ref={videoRef}
+          src={item.video}
+          poster={poster}
+          aria-label={item.title}
+          controls
+          autoPlay
+          playsInline
+          preload="metadata"
+          onPlaying={() => setLoading(false)}
+          onWaiting={() => setLoading(true)}
+          onCanPlay={() => setLoading(false)}
+          onError={handleError}
+          onEnded={() => {
+            setStarted(false);
+            setLoading(false);
+          }}
+          className="
+            absolute
+            inset-0
+            z-20
+            h-full
+            w-full
+            bg-black
+            object-contain
+          "
+        />
+      )}
+
+      {/* =====================================
+          LOADING INDICATOR
+      ===================================== */}
+
+      {loading && started && (
+        <div
+          role="status"
+          aria-label="Loading video"
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            z-30
+            flex
+            items-center
+            justify-center
+          "
+        >
+          <div
+            className="
+              h-10
+              w-10
+              animate-spin
+              rounded-full
+              border-2
+              border-white/30
+              border-t-white
+            "
+          />
+        </div>
+      )}
+
+      {/* =====================================
+          VIDEO FALLBACK
+      ===================================== */}
+
+      {failed && (
+        <div
+          className="
+            absolute
+            inset-0
+            z-30
+            flex
+            flex-col
+            items-center
+            justify-center
+            gap-3
+            bg-black/55
+            px-5
+            text-center
+            text-white
+          "
+        >
+          <p
+            role="status"
+            className="
+              font-heading
+              text-xl
+              md:text-3xl
+            "
+          >
+            Film unavailable
+          </p>
+
+          <button
+            type="button"
+            onClick={handlePlay}
+            className="
+              flex
+              items-center
+              gap-2
+              rounded-full
+              border
+              border-white/50
+              px-4
+              py-2
+              text-xs
+              transition-colors
+              hover:bg-white
+              hover:text-black
+            "
+          >
+            <RotateCcw className="h-4 w-4" />
+
+            Try again
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
+// ============================================
+// SINGLE VIDEO CARD
+// ============================================
+
+function VideoCard({
+  item,
+  position,
+  onSelect,
+}) {
+  const distance = Math.abs(position);
+
+  const isActive = position === 0;
+
+  // ==========================================
+  // CARD POSITION AND DEPTH
+  // ==========================================
+
+  const scale =
+    distance === 0
+      ? 1
+      : distance === 1
+        ? 0.9
+        : 0.8;
+
+  const rotation =
+    position === 0
+      ? 0
+      : position * -2.5;
+
+  const zIndex = 30 - distance * 10;
+
+  return (
+    <div
+      className="
+        absolute
+        inset-0
+        overflow-hidden
+        rounded-[12px]
+        border
+        border-black/15
+        bg-black
+        transition-transform
+        duration-[750ms]
+        ease-[cubic-bezier(0.22,1,0.36,1)]
+        will-change-transform
+        motion-reduce:transition-none
+        sm:rounded-[16px]
+        md:rounded-[20px]
+        lg:rounded-[24px]
+      "
+      style={{
+        zIndex,
+
+        transform: `
+          translate3d(
+            calc(${position} * var(--card-spread)),
+            0,
+            0
+          )
+          scale(${scale})
+          rotate(${rotation}deg)
+        `,
+
+        boxShadow: isActive
+          ? "0 28px 65px -25px rgba(0,0,0,0.42)"
+          : "0 15px 35px -15px rgba(0,0,0,0.25)",
+      }}
+    >
+      {/* =====================================
+          ACTIVE CENTER VIDEO
+      ===================================== */}
+
+      {isActive ? (
+        <ActiveVideo
+          key={item.id}
+          item={item}
+        />
+      ) : (
+        <>
+          {/* =================================
+              SIDE CARD POSTER
+          ================================= */}
+
+          <img
+            src={getPoster(item.poster)}
+            alt=""
+            loading="lazy"
+            draggable="false"
+            className="
+              pointer-events-none
+              absolute
+              inset-0
+              h-full
+              w-full
+              select-none
+              object-cover
+              object-center
+            "
+          />
+
+          {/* =================================
+              SIDE CARD DARKNESS
+          ================================= */}
+
+          <button
+            type="button"
+            tabIndex={-1}
+            onClick={onSelect}
+            aria-label={`Show ${item.title}`}
+            className={`
+              absolute
+              inset-0
+              h-full
+              w-full
+              cursor-pointer
+              transition-colors
+              duration-500
+              hover:bg-black/10
+
+              ${
+                distance === 1
+                  ? "bg-black/25"
+                  : "bg-black/40"
+              }
+            `}
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
+// ============================================
+// MAIN VIDEO CAROUSEL
 // ============================================
 
 export default function MusicPlayer() {
-  const [index, setIndex] = useState(0);
+  const [activeIndex, setActiveIndex] =
+    useState(0);
 
-  const [playing, setPlaying] = useState(false);
+  const touchStart = useRef(null);
 
-  const [elapsed, setElapsed] = useState(0);
+  const total = videos.length;
 
-  const [error, setError] = useState(false);
-
-  const audio = useRef(null);
-
-  const source = useRef(null);
-
-  const start = useRef(0);
-
-  const cache = useRef([]);
-
-  const token = useRef(0);
-
-  const song = songs[index];
-
-  const duration = 6000 / song[4];
-
-  const wrap = (i) =>
-    (i + songs.length) % songs.length;
+  const currentVideo = videos[activeIndex];
 
   // ==========================================
-  // STOP CURRENT AUDIO
+  // NEXT VIDEO
   // ==========================================
 
-  function stop() {
-    token.current++;
+  const nextVideo = () => {
+    setActiveIndex(
+      (previous) => (previous + 1) % total
+    );
+  };
 
-    if (source.current) {
-      source.current.onended = null;
+  // ==========================================
+  // PREVIOUS VIDEO
+  // ==========================================
 
-      source.current.stop();
+  const previousVideo = () => {
+    setActiveIndex(
+      (previous) =>
+        (previous - 1 + total) % total
+    );
+  };
 
-      source.current = null;
+  // ==========================================
+  // INFINITE CARD POSITIONS
+  // ==========================================
+
+  const getPosition = (index) => {
+    let position = index - activeIndex;
+
+    if (position > total / 2) {
+      position -= total;
     }
 
-    setPlaying(false);
-  }
-
-  // ==========================================
-  // PAUSE AUDIO
-  // ==========================================
-
-  function pause() {
-    if (audio.current && source.current) {
-      setElapsed(
-        Math.min(
-          duration,
-          audio.current.currentTime - start.current
-        )
-      );
+    if (position < -total / 2) {
+      position += total;
     }
 
-    stop();
-  }
+    return position;
+  };
 
   // ==========================================
-  // SELECT AND PLAY SONG
+  // MOBILE SWIPE SUPPORT
   // ==========================================
 
-  async function select(
-    i,
-    offset = 0,
-    play = true
-  ) {
-    stop();
-
-    const id = token.current;
-
-    setIndex(i);
-
-    setElapsed(offset);
-
-    setError(false);
-
-    if (!play) return;
-
-    try {
-      const ctx =
-        audio.current ??= new AudioContext();
-
-      await ctx.resume();
-
-      if (token.current !== id) return;
-
-      const node = ctx.createBufferSource();
-
-      // Cache generated audio
-      node.buffer =
-        cache.current[i] ??= compose(
-          ctx,
-          songs[i]
-        );
-
-      node.connect(ctx.destination);
-
-      // Automatically play next song
-      node.onended = () => {
-        select(wrap(i + 1));
-      };
-
-      start.current =
-        ctx.currentTime - offset;
-
-      source.current = node;
-
-      node.start(0, offset);
-
-      setPlaying(true);
-    } catch {
-      setError(true);
-
-      setPlaying(false);
+  const handleTouchStart = (event) => {
+    if (event.target.tagName === "VIDEO") {
+      touchStart.current = null;
+      return;
     }
-  }
 
-  // ==========================================
-  // UPDATE MUSIC PROGRESS
-  // ==========================================
-
-  useEffect(() => {
-    if (!playing) return;
-
-    const timer = setInterval(() => {
-      if (!audio.current) return;
-
-      setElapsed(
-        Math.min(
-          duration,
-          audio.current.currentTime - start.current
-        )
-      );
-    }, 200);
-
-    return () => clearInterval(timer);
-  }, [playing, duration]);
-
-  // ==========================================
-  // CLEANUP AUDIO
-  // ==========================================
-
-  useEffect(() => {
-    return () => {
-      token.current++;
-
-      if (source.current) {
-        source.current.onended = null;
-      }
-
-      audio.current?.close();
-
-      audio.current = null;
+    touchStart.current = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
     };
-  }, []);
+  };
+
+  const handleTouchEnd = (event) => {
+    if (!touchStart.current) return;
+
+    const differenceX =
+      touchStart.current.x -
+      event.changedTouches[0].clientX;
+
+    const differenceY =
+      touchStart.current.y -
+      event.changedTouches[0].clientY;
+
+    touchStart.current = null;
+
+    if (
+      Math.abs(differenceX) < 50 ||
+      Math.abs(differenceY) >
+        Math.abs(differenceX)
+    ) {
+      return;
+    }
+
+    if (differenceX > 0) {
+      nextVideo();
+    } else {
+      previousVideo();
+    }
+  };
+
+  // ==========================================
+  // KEYBOARD NAVIGATION
+  // ==========================================
+
+  const handleKeyDown = (event) => {
+    if (event.target.tagName === "VIDEO") {
+      return;
+    }
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      nextVideo();
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      previousVideo();
+    }
+  };
 
   return (
     <section
-      aria-label="Feelora music collection"
+      aria-labelledby="video-showcase-heading"
+      aria-roledescription="carousel"
+      onKeyDown={handleKeyDown}
       className="
         relative
         isolate
-        mt-8
         w-full
         overflow-hidden
-        border-b
-        border-black/10
         bg-white
-        text-[#151515]
+        text-[#171717]
       "
     >
       {/* =====================================
-          MAIN TWO-COLUMN LAYOUT
+          DECORATIVE STICKERS
+      ===================================== */}
+
+      <VideoStickers />
+
+      {/* =====================================
+          CONTENT CONTAINER
       ===================================== */}
 
       <div
@@ -495,610 +859,33 @@ export default function MusicPlayer() {
           relative
           z-10
           mx-auto
-          grid
-          max-w-[1600px]
-          grid-cols-1
-          items-center
-          gap-14
-          px-5
-          pb-6
-          pt-16
-          md:px-10
-          md:pt-20
-          lg:grid-cols-2
-          lg:gap-16
-          lg:px-[clamp(120px,11vw,180px)]
-          lg:py-28
-          xl:gap-24
+          max-w-[2000px]
+          py-12
+          sm:py-16
+          md:py-20
+          lg:py-24
+          xl:py-28
         "
       >
-        {/* =====================================
-            LEFT SIDE — MUSIC PLAYER
-        ===================================== */}
+        {/* ===================================
+            CENTERED MAIN HEADING
+        =================================== */}
 
         <div
           className="
-            relative
-            min-w-0
-            w-full
-          "
-        >
-          {/* ===================================
-              3D CASSETTE POSTER CAROUSEL
-          =================================== */}
-
-          <div
-            className="
-              relative
-              mx-auto
-              h-[clamp(220px,28vw,350px)]
-              w-full
-              max-w-[700px]
-              [perspective:1100px]
-            "
-          >
-            {songs.map(
-              ([name, photo, color], i) => {
-                const d =
-                  wrap(i - index + 2) - 2;
-
-                const distance = Math.abs(d);
-
-                const active = d === 0;
-
-                return (
-                  <button
-                    type="button"
-                    key={name}
-                    aria-label={`Select ${name}`}
-                    aria-pressed={active}
-                    onClick={() => {
-                      if (active) {
-                        playing
-                          ? pause()
-                          : select(index, elapsed);
-                      } else {
-                        select(i, 0, playing);
-                      }
-                    }}
-                    className="
-                      absolute
-                      left-1/2
-                      top-0
-                      h-full
-                      w-[40%]
-                      max-w-[270px]
-                      overflow-hidden
-                      rounded-2xl
-                      border
-                      border-black/10
-                      bg-black
-                      text-white
-                      motion-safe:transition-all
-                      motion-safe:duration-700
-                      motion-safe:ease-out
-                      focus-visible:outline
-                      focus-visible:outline-2
-                      focus-visible:outline-primary
-                    "
-                    style={{
-                      zIndex: 3 - distance,
-
-                      transform: `
-                        translateX(-50%)
-                        translateX(${
-                          d *
-                          (distance === 1
-                            ? 58
-                            : 46)
-                        }%)
-                        rotateY(${-d * 20}deg)
-                        scale(${
-                          1 - distance * 0.14
-                        })
-                      `,
-
-                      filter: `
-                        brightness(${
-                          1 - distance * 0.18
-                        })
-                      `,
-
-                      boxShadow: active
-                        ? "0 25px 50px -15px rgba(0,0,0,0.35)"
-                        : "0 12px 25px -12px rgba(0,0,0,0.22)",
-                    }}
-                  >
-                    {/* Album photograph */}
-                    <img
-                      src={
-                        galleryImages.find(
-                          (p) => p.id === photo
-                        )?.src
-                      }
-                      alt=""
-                      draggable={false}
-                      className="
-                        absolute
-                        inset-0
-                        h-full
-                        w-full
-                        object-cover
-                      "
-                    />
-
-                    {/* Poster gradient */}
-                    <span
-                      className="
-                        absolute
-                        inset-0
-                        bg-gradient-to-t
-                        from-black
-                        via-black/20
-                        to-transparent
-                      "
-                    />
-
-                    {/* Tape number */}
-                    <span
-                      className="
-                        absolute
-                        left-3
-                        top-3
-                        font-mono
-                        text-[8px]
-                        uppercase
-                        tracking-[0.2em]
-                        text-white/90
-                        md:text-[10px]
-                      "
-                    >
-                      Tape 0{i + 1}
-                    </span>
-
-                    {/* Song title */}
-                    <span
-                      className="
-                        absolute
-                        inset-x-0
-                        bottom-[30%]
-                        px-2
-                        font-heading
-                        text-[22px]
-                        leading-none
-                        text-white
-                        md:text-3xl
-                        xl:text-4xl
-                      "
-                    >
-                      {name}
-                    </span>
-
-                    {/* =========================
-                        CASSETTE TAPE BODY
-                    ========================= */}
-
-                    <span
-                      className="
-                        absolute
-                        inset-x-[8%]
-                        bottom-[6%]
-                        flex
-                        h-[21%]
-                        items-center
-                        justify-around
-                        rounded-lg
-                        border
-                        border-white/30
-                        bg-[#171717]
-                        shadow-inner
-                      "
-                    >
-                      {/* Animated cassette reels */}
-                      {[0, 1].map((r) => (
-                        <span
-                          key={r}
-                          className="
-                            grid
-                            aspect-square
-                            h-[72%]
-                            place-items-center
-                            rounded-full
-                            border-2
-                            border-black
-                            motion-safe:animate-[spin_3s_linear_infinite]
-                          "
-                          style={{
-                            animationPlayState:
-                              playing && active
-                                ? "running"
-                                : "paused",
-
-                            background: `
-                              repeating-conic-gradient(
-                                #eee1c8 0deg 18deg,
-                                #453a32 18deg 60deg
-                              )
-                            `,
-                          }}
-                        >
-                          {/* Reel center */}
-                          <span
-                            className="
-                              size-1/2
-                              rounded-full
-                              bg-black
-                            "
-                          />
-                        </span>
-                      ))}
-
-                      {/* Cassette tape window */}
-                      <span
-                        className="
-                          absolute
-                          h-1/3
-                          w-[22%]
-                          rounded-sm
-                          border
-                          border-white/30
-                        "
-                        style={{
-                          background: color,
-                        }}
-                      />
-                    </span>
-                  </button>
-                );
-              }
-            )}
-          </div>
-
-          {/* ===================================
-              CURRENT SONG INFORMATION
-          =================================== */}
-
-          <div
-            className="
-              mt-9
-              text-center
-            "
-            aria-live="polite"
-          >
-            <h3
-              key={song[0]}
-              className="
-                font-heading
-                text-3xl
-                leading-tight
-                tracking-[-0.01em]
-                text-black
-                motion-safe:animate-in
-                motion-safe:fade-in
-                motion-safe:duration-500
-                md:text-4xl
-              "
-            >
-              {song[0]}
-            </h3>
-
-            <p
-              className="
-                mt-2
-                font-mono
-                text-[10px]
-                uppercase
-                tracking-[0.2em]
-                text-black/55
-              "
-            >
-              Sitar & Tabla · {song[4]} BPM
-            </p>
-          </div>
-
-          {/* ===================================
-              MUSIC CONTROL PANEL
-          =================================== */}
-
-          <div
-            className="
-              mx-auto
-              mt-6
-              flex
-              w-full
-              max-w-[440px]
-              flex-col
-              items-center
-              gap-4
-              rounded-[28px]
-              border
-              border-black/10
-              bg-white
-              px-6
-              py-5
-              text-black
-              shadow-[0_12px_45px_rgba(0,0,0,0.07)]
-            "
-          >
-            {/* Playback controls */}
-            <div
-              className="
-                flex
-                items-center
-                justify-center
-                gap-8
-              "
-            >
-              {/* Previous song */}
-              <button
-                type="button"
-                aria-label="Previous track"
-                onClick={() =>
-                  select(
-                    wrap(index - 1),
-                    0,
-                    playing
-                  )
-                }
-                className="
-                  rounded-full
-                  p-3
-                  text-black
-                  transition-all
-                  duration-300
-                  hover:scale-110
-                  hover:bg-black/5
-                  active:scale-95
-                "
-              >
-                <SkipBack
-                  size={22}
-                  fill="currentColor"
-                />
-              </button>
-
-              {/* Play and pause */}
-              <button
-                type="button"
-                aria-label={
-                  playing ? "Pause" : "Play"
-                }
-                onClick={() =>
-                  playing
-                    ? pause()
-                    : select(index, elapsed)
-                }
-                className="
-                  flex
-                  h-14
-                  w-14
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-black
-                  text-white
-                  shadow-lg
-                  transition-all
-                  duration-300
-                  hover:scale-105
-                  hover:bg-neutral-800
-                  active:scale-95
-                "
-              >
-                {playing ? (
-                  <Pause
-                    size={23}
-                    fill="currentColor"
-                  />
-                ) : (
-                  <Play
-                    size={23}
-                    fill="currentColor"
-                    className="ml-1"
-                  />
-                )}
-              </button>
-
-              {/* Next song */}
-              <button
-                type="button"
-                aria-label="Next track"
-                onClick={() =>
-                  select(
-                    wrap(index + 1),
-                    0,
-                    playing
-                  )
-                }
-                className="
-                  rounded-full
-                  p-3
-                  text-black
-                  transition-all
-                  duration-300
-                  hover:scale-110
-                  hover:bg-black/5
-                  active:scale-95
-                "
-              >
-                <SkipForward
-                  size={22}
-                  fill="currentColor"
-                />
-              </button>
-            </div>
-
-            {/* =================================
-                MUSIC PROGRESS BAR
-            ================================= */}
-
-            <div
-              className="
-                flex
-                w-full
-                items-center
-                gap-3
-                font-mono
-                text-[11px]
-                text-black/60
-              "
-            >
-              {/* Current time */}
-              <span>{time(elapsed)}</span>
-
-              {/* Seek bar */}
-              <input
-                aria-label="Seek"
-                type="range"
-                min="0"
-                max={duration}
-                step="0.1"
-                value={Math.min(elapsed, duration)}
-                onChange={(e) =>
-                  select(
-                    index,
-                    Number(e.target.value),
-                    playing
-                  )
-                }
-                className="
-                  h-1
-                  min-w-0
-                  flex-1
-                  cursor-pointer
-                  accent-black
-                "
-              />
-
-              {/* Total duration */}
-              <span>{time(duration)}</span>
-            </div>
-          </div>
-
-          {/* ===================================
-              SONG INDICATORS
-          =================================== */}
-
-          <div
-            className="
-              mt-6
-              flex
-              items-center
-              justify-center
-              gap-1
-            "
-          >
-            {songs.map(([name], i) => (
-              <button
-                type="button"
-                key={name}
-                aria-label={`Select ${name}`}
-                aria-pressed={index === i}
-                onClick={() =>
-                  select(i, 0, playing)
-                }
-                className="
-                  flex
-                  h-8
-                  min-w-6
-                  items-center
-                  justify-center
-                "
-              >
-                <span
-                  className={`
-                    block
-                    h-1.5
-                    rounded-full
-                    transition-all
-                    duration-500
-                    ${
-                      index === i
-                        ? "w-8 bg-black"
-                        : "w-1.5 bg-black/25"
-                    }
-                  `}
-                />
-              </button>
-            ))}
-          </div>
-
-          {/* Music error message */}
-          {error && (
-            <p
-              role="alert"
-              className="
-                mt-3
-                text-center
-                text-sm
-                text-red-700
-              "
-            >
-              Playback unavailable. Please try again.
-            </p>
-          )}
-        </div>
-
-        {/* =====================================
-            RIGHT SIDE — CREATIVE CONTENT
-        ===================================== */}
-
-        <div
-          className="
+            mx-auto
             flex
-            w-full
+            w-[74%]
             flex-col
-            items-start
-            justify-center
-            lg:pl-4
-            xl:pl-8
+            items-center
+            text-center
           "
         >
-          {/* Editorial heading */}
-          <div
-            className="
-              mb-7
-              flex
-              items-center
-              gap-4
-            "
-          >
-            <span
-              className="
-                h-px
-                w-10
-                bg-[#842e3b]
-              "
-            />
-
-            <Music2
-              size={16}
-              className="text-[#842e3b]"
-            />
-
-            <p
-              className="
-                font-mono
-                text-[10px]
-                uppercase
-                tracking-[0.28em]
-                text-[#842e3b]
-                md:text-[11px]
-              "
-            >
-              Our Original Melodies
-            </p>
-          </div>
-
-          {/* ===================================
-              CREATIVE MAIN HEADING
-          =================================== */}
-
           <h2
+            id="video-showcase-heading"
             className="
-              max-w-2xl
               font-heading
-              text-[clamp(2.8rem,5vw,5.5rem)]
+              text-[clamp(1.9rem,5vw,5.5rem)]
               font-normal
               leading-[1.03]
               tracking-[-0.035em]
@@ -1109,9 +896,7 @@ export default function MusicPlayer() {
 
             <br />
 
-            deserves its own
-
-            <br />
+            deserves its own{" "}
 
             <span
               className="
@@ -1124,31 +909,32 @@ export default function MusicPlayer() {
             </span>
           </h2>
 
-          {/* ===================================
-              DECORATIVE DIVIDER
-          =================================== */}
+          {/* Decorative divider */}
 
           <div
+            aria-hidden="true"
             className="
-              mb-7
-              mt-8
+              mt-5
               flex
               items-center
+              justify-center
               gap-3
+              md:mt-7
             "
           >
             <span
               className="
                 h-px
-                w-20
-                bg-black/25
+                w-10
+                bg-black/20
+                md:w-16
               "
             />
 
             <span
               className="
-                h-1.5
-                w-1.5
+                h-[6px]
+                w-[6px]
                 rotate-45
                 bg-[#842e3b]
               "
@@ -1157,143 +943,443 @@ export default function MusicPlayer() {
             <span
               className="
                 h-px
-                w-8
-                bg-black/25
+                w-10
+                bg-black/20
+                md:w-16
               "
             />
           </div>
+        </div>
 
-          {/* ===================================
-              MUSIC DESCRIPTION
-          =================================== */}
+        {/* ===================================
+            WIDE VIDEO CARD COLLAGE
+        =================================== */}
+
+        <div
+          className="
+            relative
+            mx-auto
+            mt-10
+            flex
+            w-full
+            items-center
+            justify-center
+            sm:mt-12
+            md:mt-16
+            lg:mt-20
+          "
+        >
+          {/* =================================
+              MAIN 16:9 VIDEO FRAME
+          ================================= */}
 
           <div
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={() => {
+              touchStart.current = null;
+            }}
             className="
-              max-w-lg
-              space-y-5
+              relative
+              aspect-video
+              w-[72%]
+              max-w-[950px]
+              [--card-spread:13%]
+              sm:w-[65%]
+              sm:[--card-spread:16%]
+              md:w-[58%]
+              md:[--card-spread:19%]
+              lg:w-[52%]
+              lg:[--card-spread:21%]
+              xl:w-[50%]
+              xl:[--card-spread:23%]
+              2xl:w-[48%]
+              2xl:[--card-spread:25%]
             "
           >
-            <p
-              className="
-                text-[15px]
-                font-normal
-                leading-[1.9]
-                tracking-[0.015em]
-                text-black/70
-                md:text-base
-              "
-            >
-              A photograph brings back a face.
-              A melody brings back the way you felt
-              when you first saw it.
-            </p>
-
-            <p
-              className="
-                text-[15px]
-                font-normal
-                leading-[1.9]
-                tracking-[0.015em]
-                text-black/60
-                md:text-base
-              "
-            >
-              Inspired by the warmth of Indian weddings,
-              our instrumental collection follows the
-              rhythm of a celebration — from the quiet
-              anticipation of getting ready to the joy
-              of everyone dancing together.
-            </p>
-
-            <p
-              className="
-                text-[15px]
-                font-normal
-                leading-[1.9]
-                tracking-[0.015em]
-                text-black/60
-                md:text-base
-              "
-            >
-              Explore five original compositions with
-              synthesized sitar and tabla sounds, each
-              imagined for a different moment in your
-              story.
-            </p>
+            {videos.map((item, index) => (
+              <VideoCard
+                key={item.id}
+                item={item}
+                position={getPosition(index)}
+                onSelect={() => {
+                  setActiveIndex(index);
+                }}
+              />
+            ))}
           </div>
+        </div>
 
-          {/* ===================================
-              CREATIVE QUOTE
-          =================================== */}
+        {/* ============================================
+    DYNAMIC CINEMATIC DESCRIPTION
+============================================ */}
 
-          <blockquote
-            className="
-              mt-8
-              max-w-lg
-              border-l
-              border-[#842e3b]/50
-              pl-5
-              font-heading
-              text-[24px]
-              italic
-              leading-[1.35]
-              text-[#842e3b]
-              md:text-[28px]
-            "
-          >
-            “Some memories are meant to be heard.”
-          </blockquote>
+<div
+  className="
+    relative
+    z-20
+    mx-auto
+    w-full
+    px-6
+    sm:px-10
+    md:px-14
+    lg:px-16
+    xl:px-20
+    2xl:px-24
+  "
+>
+  <div
+    key={currentVideo.id}
+    className="
+      mx-auto
+      mt-10
+      max-w-[420px]
+      text-center
 
-          {/* ===================================
-              CONTACT BUTTON
-          =================================== */}
+      lg:absolute
+      lg:left-[5%]
+      lg:top-10
+      lg:mt-0
+      lg:w-[27%]
+      lg:text-left
 
-          <FilmLink
-            to="whatsapp"
-            search={{ intent: "quote" }}
+      xl:top-12
+      2xl:top-14
+
+      motion-safe:animate-in
+      motion-safe:fade-in
+      motion-safe:slide-in-from-bottom-4
+      motion-safe:duration-700
+    "
+  >
+    {/* ========================================
+        SMALL EDITORIAL LABEL
+    ======================================== */}
+
+    <div
+      className="
+        flex
+        items-center
+        justify-center
+        gap-3
+        lg:justify-start
+      "
+    >
+      <span
+        className="
+          h-px
+          w-9
+          bg-[#842e3b]
+        "
+      />
+
+      <span
+        className="
+          font-mono
+          text-[9px]
+          uppercase
+          tracking-[0.28em]
+          text-[#842e3b]
+          md:text-[10px]
+        "
+      >
+        {currentVideo.eyebrow}
+      </span>
+    </div>
+
+    {/* ========================================
+        DESCRIPTION
+    ======================================== */}
+
+    <p
+      className="
+        mt-5
+        text-[14px]
+        font-normal
+        leading-[1.85]
+        tracking-[0.015em]
+        text-[#171717]/70
+
+        md:text-[15px]
+        2xl:text-[16px]
+      "
+    >
+      {currentVideo.description}
+    </p>
+
+    {/* ========================================
+        SIGNATURE QUOTE
+    ======================================== */}
+
+    <div
+      className="
+        mt-5
+        flex
+        items-center
+        justify-center
+        gap-4
+        lg:justify-start
+      "
+    >
+      <span
+        className="
+          hidden
+          h-9
+          w-px
+          shrink-0
+          bg-[#842e3b]/50
+          lg:block
+        "
+      />
+
+      <p
+        className="
+          font-heading
+          text-[clamp(1.4rem,1.8vw,2rem)]
+          italic
+          leading-[1.15]
+          tracking-[-0.02em]
+          text-[#842e3b]
+        "
+      >
+        “{currentVideo.quote}”
+      </p>
+    </div>
+  </div>
+</div>
+
+        {/* ===================================
+            MODERN VIDEO NAVIGATION
+        =================================== */}
+
+        <div
+          className="
+            relative
+            z-40
+            mx-auto
+            mt-9
+            flex
+            items-center
+            justify-center
+            gap-5
+            sm:gap-7
+            md:mt-12
+            md:gap-10
+            lg:mt-14
+          "
+        >
+          {/* PREVIOUS BUTTON */}
+
+          <button
+            type="button"
+            onClick={previousVideo}
+            aria-label="Previous video"
             className="
               group
-              mt-10
-              inline-flex
+              flex
+              h-11
+              w-11
+              shrink-0
               items-center
-              gap-4
-              border-b
-              border-black/40
-              pb-2
-              font-mono
-              text-[11px]
-              uppercase
-              tracking-[0.2em]
+              justify-center
+              rounded-full
+              border
+              border-black/30
+              bg-white
               text-black
-              transition-colors
+              transition-all
               duration-300
-              hover:border-[#842e3b]
-              hover:text-[#842e3b]
+              hover:border-black
+              hover:bg-black
+              hover:text-white
+              active:scale-95
+              md:h-14
+              md:w-14
             "
           >
-            Let’s tell your story
-
-            <ArrowUpRight
-              size={17}
+            <ArrowLeft
+              aria-hidden="true"
+              strokeWidth={1.5}
               className="
+                h-5
+                w-5
                 transition-transform
                 duration-300
-                group-hover:-translate-y-1
-                group-hover:translate-x-1
+                group-hover:-translate-x-1
+                md:h-6
+                md:w-6
               "
             />
-          </FilmLink>
+          </button>
+
+          {/* =================================
+              ACTIVE VIDEO TITLE
+          ================================= */}
+
+          <div
+            aria-live="polite"
+            aria-atomic="true"
+            className="
+              flex
+              min-w-[100px]
+              flex-col
+              items-center
+              justify-center
+              text-center
+              md:min-w-[160px]
+            "
+          >
+            <h3
+              key={currentVideo.id}
+              className="
+                font-heading
+                text-[clamp(1.6rem,2.5vw,2.8rem)]
+                font-normal
+                leading-none
+                tracking-[-0.025em]
+                text-[#171717]
+                motion-safe:animate-in
+                motion-safe:fade-in
+                motion-safe:slide-in-from-bottom-2
+                motion-safe:duration-500
+              "
+            >
+              {currentVideo.title}
+            </h3>
+
+            {/* VIDEO COUNTER */}
+
+            <div
+              className="
+                mt-3
+                flex
+                items-center
+                justify-center
+                gap-3
+                font-mono
+                text-[10px]
+                tracking-[0.18em]
+              "
+            >
+              <span className="text-[#842e3b]">
+                {formatNumber(activeIndex + 1)}
+              </span>
+
+              <span
+                className="
+                  h-px
+                  w-7
+                  bg-black/25
+                "
+              />
+
+              <span className="text-black/45">
+                {formatNumber(total)}
+              </span>
+            </div>
+          </div>
+
+          {/* NEXT BUTTON */}
+
+          <button
+            type="button"
+            onClick={nextVideo}
+            aria-label="Next video"
+            className="
+              group
+              flex
+              h-11
+              w-11
+              shrink-0
+              items-center
+              justify-center
+              rounded-full
+              border
+              border-black/30
+              bg-white
+              text-black
+              transition-all
+              duration-300
+              hover:border-black
+              hover:bg-black
+              hover:text-white
+              active:scale-95
+              md:h-14
+              md:w-14
+            "
+          >
+            <ArrowRight
+              aria-hidden="true"
+              strokeWidth={1.5}
+              className="
+                h-5
+                w-5
+                transition-transform
+                duration-300
+                group-hover:translate-x-1
+                md:h-6
+                md:w-6
+              "
+            />
+          </button>
+        </div>
+
+        {/* ===================================
+            VIDEO PAGINATION
+        =================================== */}
+
+        <div
+          className="
+            relative
+            z-40
+            mt-6
+            flex
+            items-center
+            justify-center
+            gap-2
+            md:mt-8
+          "
+        >
+          {videos.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setActiveIndex(index);
+              }}
+              aria-label={`Show ${item.title}`}
+              aria-current={
+                activeIndex === index
+                  ? "true"
+                  : undefined
+              }
+              className="
+                flex
+                h-7
+                min-w-5
+                items-center
+                justify-center
+              "
+            >
+              <span
+                className={`
+                  block
+                  h-[5px]
+                  rounded-full
+                  transition-all
+                  duration-500
+
+                  ${
+                    activeIndex === index
+                      ? "w-9 bg-black"
+                      : "w-[6px] bg-black/25 hover:bg-black/60"
+                  }
+                `}
+              />
+            </button>
+          ))}
         </div>
       </div>
-
-      {/* =====================================
-          BOTTOM PHOTOGRAPHY STICKERS
-
-          LEFT  — PHOTOGRAPHER
-          RIGHT — STUDIO LIGHT
-      ===================================== */}
-
-      <MusicStickers />
     </section>
   );
 }
