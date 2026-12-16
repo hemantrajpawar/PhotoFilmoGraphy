@@ -234,7 +234,7 @@ function WeddingBanner() {
       ===================================== */}
 
       <FilmLink
-        to="/contact"
+        to="whatsapp"
         search={enquiry}
         className="
           mx-auto
@@ -310,7 +310,7 @@ function WeddingBanner() {
                 ) : (
                   value || (
                     <FilmLink
-                      to="/contact"
+                      to="whatsapp"
                       search={enquiry}
                     >
                       {fallback}

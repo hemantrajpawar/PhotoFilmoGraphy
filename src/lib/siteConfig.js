@@ -1,6 +1,4 @@
-// One place for the studio's identity and contact channels.
-// Fill a channel in and it appears in the contact tray, the footer and the
-// contact form. Leave it empty and it stays hidden from the public site.
+// Set the studio WhatsApp number with country code. Blank opens the WhatsApp chat picker.
 
 export const siteConfig = {
   name: "Feelora Films and Photography",
@@ -31,7 +29,7 @@ export const siteConfig = {
   // Leave blank until the real channels exist. Values are used as given:
   // whatsapp is digits only (country code first), the rest are full URLs.
   contact: {
-    whatsapp: "",
+    whatsapp: "1234567890", // Dummy. Replace with country code and number before launch.
     phone: "",
     email: "studio@feelora.com",
     instagram: "",
@@ -43,11 +41,6 @@ export const siteConfig = {
 export function configuredChannels() {
   const { contact } = siteConfig;
   return [
-    contact.whatsapp && {
-      key: "whatsapp",
-      label: "WhatsApp",
-      href: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`,
-    },
     contact.instagram && { key: "instagram", label: "Instagram", href: contact.instagram },
     contact.facebook && { key: "facebook", label: "Facebook", href: contact.facebook },
     contact.youtube && { key: "youtube", label: "YouTube", href: contact.youtube },

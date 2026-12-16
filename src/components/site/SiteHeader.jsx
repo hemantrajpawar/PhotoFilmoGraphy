@@ -53,8 +53,8 @@ const AFTER_SERVICES = [
     to: "/testimonials",
   },
   {
-    label: "Contact Us",
-    to: "/contact",
+    label: "WhatsApp",
+    to: "whatsapp",
   },
 ];
 
@@ -323,7 +323,7 @@ export default function SiteHeader() {
 
             {/* Get a Quote button */}
             <FilmLink
-              to="/contact"
+              to="whatsapp"
               search={{ intent: "quote" }}
               className="
                 hidden

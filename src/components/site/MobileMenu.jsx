@@ -438,10 +438,9 @@ export default function MobileMenu({
           />
 
           <Item
-            to="/contact"
-            label="Contact Us"
+            to="whatsapp"
+            label="WhatsApp"
             onClose={close}
-            active={pathname === "/contact"}
           />
         </ul>
       </nav>
@@ -462,7 +461,7 @@ export default function MobileMenu({
         "
       >
         <FilmLink
-          to="/contact"
+          to="whatsapp"
           search={{ intent: "quote" }}
           onClick={close}
           className="

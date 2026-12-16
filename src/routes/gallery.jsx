@@ -436,7 +436,7 @@ function GalleryPage() {
         </p>
 
         <FilmLink
-          to="/contact"
+          to="whatsapp"
           search={{ intent: "booking" }}
           className="link-underline text-primary"
         >

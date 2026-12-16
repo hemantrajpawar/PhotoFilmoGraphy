@@ -119,7 +119,7 @@ function Details({ service, number }) {
         "
       >
         <FilmLink
-          to="/contact"
+          to="whatsapp"
           search={{
             service: id,
             intent: "quote",
@@ -139,7 +139,7 @@ function Details({ service, number }) {
         </FilmLink>
 
         <FilmLink
-          to="/contact"
+          to="whatsapp"
           search={{
             service: id,
             intent: "booking",

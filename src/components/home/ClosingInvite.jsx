@@ -12,7 +12,7 @@ export default function ClosingInvite() {
             A date, a place, and the people who will be in the room.
           </h2>
           <FilmLink
-            to="/contact"
+            to="whatsapp"
             search={{ intent: "quote" }}
             className="border border-background px-7 py-4 font-mono text-[10px] uppercase tracking-[0.24em] text-background transition-colors hover:bg-background hover:text-foreground"
           >

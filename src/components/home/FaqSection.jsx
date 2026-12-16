@@ -9,7 +9,7 @@ import Reveal from "@/components/site/Reveal";
 const ITEMS = [
   {
     q: "How do we start a booking?",
-    a: "Send the form on the contact page with your date and venue. We reply with availability and a short list of questions, then prepare a quote around what you actually need.",
+    a: "Message us on WhatsApp with your date and venue. We reply with availability and a short list of questions, then prepare a quote around what you actually need.",
   },
   {
     q: "Studio or outsource — which do I need?",

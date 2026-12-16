@@ -11,7 +11,6 @@ export default function FloatingContact() {
   const { lightboxOpen } = useOverlay();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const channels = configuredChannels();
-  const onContactPage = pathname === "/contact";
 
   useEffect(() => {
     if (!open) return;
@@ -38,9 +37,7 @@ export default function FloatingContact() {
   return (
     <div
       ref={wrapRef}
-      className={`fixed bottom-4 right-4 z-[95] md:bottom-6 md:right-6 ${
-        onContactPage ? "hidden md:block" : ""
-      }`}
+      className="fixed bottom-4 right-4 z-[95] md:bottom-6 md:right-6"
     >
       {open && (
         <div className="absolute bottom-full right-0 mb-3 w-[268px] border border-border bg-background p-4 shadow-[0_24px_60px_-35px_rgba(16,16,16,0.55)]">
@@ -77,19 +74,14 @@ export default function FloatingContact() {
                 </a>
               </li>
             ))}
-            {channels.length === 0 && (
-              <li className="py-1.5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted-foreground">
-                Direct channels are being set up. Use the contact page for now.
-              </li>
-            )}
           </ul>
 
           <FilmLink
-            to="/contact"
+            to="whatsapp"
             onClick={() => setOpen(false)}
             className="mt-3 block border border-foreground px-4 py-3 text-center font-mono text-[10px] uppercase tracking-[0.22em] transition-colors hover:bg-foreground hover:text-background"
           >
-            Contact Us
+            WhatsApp
           </FilmLink>
         </div>
       )}

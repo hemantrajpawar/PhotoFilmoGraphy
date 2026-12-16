@@ -1,9 +1,18 @@
+import { whatsappUrl } from "@/lib/whatsapp";
 import { Link, useRouter } from "@tanstack/react-router";
 import { useFilmNav } from "@/components/site/FilmTransition";
 
 export default function FilmLink({ to, hash, search, onClick, children, ...rest }) {
   const router = useRouter();
   const filmNavigate = useFilmNav();
+
+  if (to === "whatsapp") {
+    return (
+      <a {...rest} href={whatsappUrl(search)} onClick={onClick} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  }
 
   const handleClick = (event) => {
     onClick?.(event);

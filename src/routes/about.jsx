@@ -375,7 +375,7 @@ function AboutPage() {
 
             {/* Contact button */}
             <FilmLink
-              to="/contact"
+              to="whatsapp"
               search={{ intent: "quote" }}
               className="
                 mt-7

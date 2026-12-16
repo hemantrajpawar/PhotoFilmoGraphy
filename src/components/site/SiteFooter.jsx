@@ -189,8 +189,8 @@ const exploreLinks = [
     to: "/testimonials",
   },
   {
-    label: "Contact Us",
-    to: "/contact",
+    label: "WhatsApp",
+    to: "whatsapp",
   },
 ];
 
@@ -363,7 +363,7 @@ export default function SiteFooter() {
 
               {/* Enquiry button */}
               <FilmLink
-                to="/contact"
+                to="whatsapp"
                 search={{ intent: "quote" }}
                 className="
                   group
@@ -524,7 +524,7 @@ export default function SiteFooter() {
 
                 <li>
                   <FilmLink
-                    to="/contact"
+                    to="whatsapp"
                     className={footerLinkStyle}
                   >
                     Get in Touch
@@ -533,7 +533,7 @@ export default function SiteFooter() {
 
                 <li>
                   <FilmLink
-                    to="/contact"
+                    to="whatsapp"
                     search={{ intent: "booking" }}
                     className={footerLinkStyle}
                   >

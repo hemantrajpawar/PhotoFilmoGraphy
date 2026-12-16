@@ -244,7 +244,7 @@ function WeddingEvents() {
           >
             {/* Get wedding quote */}
             <FilmLink
-              to="/contact"
+              to="whatsapp"
               search={{
                 service: wedding.id,
                 intent: "quote",

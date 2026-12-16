@@ -1249,7 +1249,7 @@ export default function MusicPlayer() {
           =================================== */}
 
           <FilmLink
-            to="/contact"
+            to="whatsapp"
             search={{ intent: "quote" }}
             className="
               group

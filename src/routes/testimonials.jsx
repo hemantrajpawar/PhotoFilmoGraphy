@@ -54,11 +54,10 @@ function TestimonialsPage() {
           </p>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/70">
             The studio hasn't published any testimonials yet. Quotes only appear here after the
-            client has read and agreed to them — so for now this page is waiting, and the enquiry
-            form is the fastest way to ask us anything directly.
+            client has read and agreed to them. You can ask us questions on WhatsApp.
           </p>
           <FilmLink
-            to="/contact"
+            to="whatsapp"
             search={{ intent: "quote" }}
             className="mt-7 inline-block bg-foreground px-6 py-3.5 font-mono text-[10px] uppercase tracking-[0.22em] text-background transition-colors hover:bg-primary"
           >

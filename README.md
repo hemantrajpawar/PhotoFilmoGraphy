@@ -8,7 +8,7 @@ Deploy the contents of dist at the site root using static hosting. Rewrite unkno
 
 ## Before launch
 
-- Verify studio@feelora.com and fill in any additional contacts in src/lib/siteConfig.js. Enquiries open WhatsApp when configured, otherwise the visitor's email app, with a copy option. There is no database or server delivery.
+- Set contact.whatsapp in src/lib/siteConfig.js to the studio number with country code (digits only). If blank, WhatsApp asks the visitor to choose a chat. The visitor reviews the message and sends it. Verify studio@feelora.com before publishing.
 - Replace the draft founder profile, sample imagery and any placeholder testimonials with approved client material. Fonts load from Google Fonts.
 - The wedding section uses its photo by default. To enable video, add public/videos/wedding.mp4 and put VITE_WEDDING_VIDEO=/videos/wedding.mp4 in .env.local before building. All VITE_ settings are public.
 - Rebuild after changes.
